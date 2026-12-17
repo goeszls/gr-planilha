@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GR Planilha</title>
+<!-- Cole aqui o script do Google AdSense quando for aprovado:
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+<style>
+:root{
+  --bg:#f4effc;--card:#fdfbff;--ink:#211836;--mut:#64597d;--line:#dfd5f2;--hd:#ebe2fa;
+  --acc:#6d28d9;--acc-2:#9333ea;--acc-soft:rgba(109,40,217,.11);
+  --grad-main:linear-gradient(135deg,#6d28d9 0%,#9333ea 55%,#c026d3 100%);
+  --grad-card:linear-gradient(180deg,rgba(147,51,234,.05) 0%,rgba(109,40,217,.01) 100%);
+  --vivid-pink:#d946ef;--vivid-cyan:#06b6d4;--vivid-amber:#f59e0b;
+  --ok:#16a34a;--bad:#e11d48;--warn:#d97706;--cell:#f3edfc;
+  --l1:#e11d48;--l2:#7c3aed;--l3:#d97706;--l4:#c026d3;--free:#10b981;
+  --radius-lg:16px;--radius-md:12px;--radius-sm:9px;
+  --shadow-sm:0 2px 8px rgba(109,40,217,.07);
+  --shadow-md:0 10px 24px -8px rgba(109,40,217,.22);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#120d1f;--card:#1b142e;--ink:#f2ecfc;--mut:#a79bc4;--line:#2f244d;--hd:#251b3d;
+    --acc:#a855f7;--acc-2:#c084fc;--acc-soft:rgba(168,85,247,.16);
+    --grad-main:linear-gradient(135deg,#7e22ce 0%,#a855f7 55%,#e879f9 100%);
+    --grad-card:linear-gradient(180deg,rgba(168,85,247,.08) 0%,rgba(126,34,206,.02) 100%);
+    --vivid-pink:#f472b6;--vivid-cyan:#22d3ee;--vivid-amber:#fbbf24;
+    --ok:#4ade80;--bad:#fb7185;--warn:#fbbf24;--cell:#161026;
+    --l1:#fb7185;--l2:#a855f7;--l3:#fbbf24;--l4:#e879f9;--free:#34d399;
+    --shadow-sm:0 2px 10px rgba(0,0,0,.45);
+    --shadow-md:0 10px 26px -10px rgba(139,92,246,.35)
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#120d1f;--card:#1b142e;--ink:#f2ecfc;--mut:#a79bc4;--line:#2f244d;--hd:#251b3d;
+  --acc:#a855f7;--acc-2:#c084fc;--acc-soft:rgba(168,85,247,.16);
+  --grad-main:linear-gradient(135deg,#7e22ce 0%,#a855f7 55%,#e879f9 100%);
+  --grad-card:linear-gradient(180deg,rgba(168,85,247,.08) 0%,rgba(126,34,206,.02) 100%);
+  --vivid-pink:#f472b6;--vivid-cyan:#22d3ee;--vivid-amber:#fbbf24;
+  --ok:#4ade80;--bad:#fb7185;--warn:#fbbf24;--cell:#161026;
+  --l1:#fb7185;--l2:#a855f7;--l3:#fbbf24;--l4:#e879f9;--free:#34d399;
+  --shadow-sm:0 2px 10px rgba(0,0,0,.45);
+  --shadow-md:0 10px 26px -10px rgba(139,92,246,.35)
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;
+  font-variant-numeric:tabular-nums;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased
+}
+body::before{
+  content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);
+  background:var(--bg);z-index:30
+}
+
+header.top-bar{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:25;
+  background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line)
+}
+.top{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:11px 18px;max-width:1180px;margin:0 auto
+}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-dot{
+  width:12px;height:12px;border-radius:4px;
+  background:var(--grad-main);box-shadow:0 0 0 3px var(--acc-soft)
+}
+.top h1{font-size:17px;font-weight:700;margin:0;letter-spacing:-0.015em}
+.top-summary{font-size:12px;color:var(--mut)}
+.icon-btn{
+  background:var(--card);border:1px solid var(--line);color:var(--ink);
+  border-radius:999px;width:34px;height:34px;display:inline-flex;align-items:center;
+  justify-content:center;cursor:pointer;
+  transition:background .15s ease,border-color .15s ease,color .15s ease
+}
+.icon-btn:hover{border-color:var(--acc);color:var(--acc)}
+.icon-btn svg{width:16px;height:16px;fill:currentColor}
+
+nav.bottom-nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:25;
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));
+  background:color-mix(in srgb,var(--card) 96%,transparent);backdrop-filter:blur(10px);
+  border-top:1px solid var(--line)
+}
+nav.bottom-nav button{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  background:transparent;color:var(--mut);padding:6px 2px;
+  border-radius:10px;font:inherit;font-size:11px;font-weight:600;cursor:pointer;border:0;
+  transition:color .15s ease,background .15s ease
+}
+nav.bottom-nav button svg{width:18px;height:18px;fill:currentColor}
+nav.bottom-nav button:hover{color:var(--ink);background:var(--cell)}
+nav.bottom-nav button.on{background:var(--acc-soft);color:var(--acc);font-weight:700}
+
+.app-shell{max-width:720px;margin:0 auto;padding:14px 14px 98px}
+.sidebar{display:none}
+
+@media(min-width:960px){
+  nav.bottom-nav{display:none}
+  .app-shell{
+    display:grid;grid-template-columns:248px minmax(0,1fr);gap:24px;
+    max-width:1180px;padding:20px 24px 56px;align-items:start
+  }
+  .sidebar{
+    display:flex;flex-direction:column;gap:4px;position:sticky;
+    top:calc(env(safe-area-inset-top,0px) + 74px);
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
+    padding:12px;box-shadow:var(--shadow-sm)
+  }
+  .sidebar-title{
+    font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
+    color:var(--mut);padding:4px 10px 6px
+  }
+  .side-btn{
+    display:flex;align-items:center;justify-content:space-between;width:100%;
+    text-align:left;background:transparent;color:var(--mut);border:1px solid transparent;
+    border-radius:10px;padding:9px 11px;font:inherit;font-size:14px;font-weight:600;
+    cursor:pointer;transition:background .15s ease,color .15s ease
+  }
+  .side-btn:hover{background:var(--cell);color:var(--ink)}
+  .side-btn.on{background:var(--acc-soft);color:var(--acc);font-weight:700}
+  .side-badge{
+    font-size:11px;padding:2px 7px;border-radius:999px;background:var(--hd);color:var(--mut);font-weight:600
+  }
+  .side-btn.on .side-badge{background:var(--acc);color:var(--card)}
+  .content-col{min-width:0;max-width:760px}
+}
+
+@keyframes viewEnter{
+  from{opacity:0;transform:translateY(4px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.view-anim{animation:viewEnter .18s ease-out}
+
+.card,details.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
+  padding:16px 18px;margin-bottom:12px;scroll-margin-top:116px;box-shadow:var(--shadow-sm)
+}
+h2{font-size:16px;font-weight:700;letter-spacing:-0.01em;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+h3{font-size:12px;font-weight:700;margin:14px 0 6px;color:var(--mut);text-transform:uppercase;letter-spacing:.07em}
+.card p{margin:6px 0}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:center;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+small,.m{color:var(--mut);font-size:13px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn-txt{color:var(--warn)}
+.v{font-size:21px;font-weight:700;letter-spacing:-0.015em}.v small{font-weight:500;font-size:13px}
+
+.al{
+  border-radius:var(--radius-md);padding:13px 15px;margin-bottom:12px;border:1px solid;
+  display:flex;flex-direction:column;gap:5px
+}
+.al.ok{background:color-mix(in srgb,var(--ok) 8%,var(--card));border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+.al.warn{background:color-mix(in srgb,var(--warn) 9%,var(--card));border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
+.al.bad{background:color-mix(in srgb,var(--bad) 9%,var(--card));border-color:color-mix(in srgb,var(--bad) 35%,transparent)}
+.al ul{margin:4px 0;padding-left:18px}
+.al p{margin:4px 0}
+
+.bx{
+  display:flex;gap:14px;align-items:center;background:var(--card);
+  border:1px solid var(--line);border-radius:var(--radius-md);padding:13px 14px;box-shadow:var(--shadow-sm)
+}
+.bi{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.pp{display:flex;align-items:center;gap:10px;padding:0 0 0 25px;height:28px}
+.pp i{width:1.5px;height:100%;background:var(--line);position:relative}
+.pp i::after{
+  content:"";position:absolute;bottom:-1px;left:-4px;
+  border:5px solid transparent;border-top:6px solid var(--line);border-bottom:0
+}
+
+.mx{display:grid;grid-template-columns:22px 1fr 1fr;gap:8px;margin-bottom:12px}
+.ax{text-align:center;font-size:12px;font-weight:600;color:var(--mut)}
+.ax.vv{writing-mode:vertical-rl;transform:rotate(180deg);align-self:center;justify-self:center}
+.tl{
+  display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--card);
+  color:var(--ink);border:1px solid var(--line);border-left:3.5px solid var(--c);
+  border-radius:var(--radius-md);padding:13px;font:inherit;cursor:pointer;min-height:124px;
+  box-shadow:var(--shadow-sm);transition:border-color .15s ease,background .15s ease
+}
+.tl:hover{border-color:var(--c);background:var(--cell)}
+.tl b{font-size:15px;font-weight:700}
+.tl .v{font-size:19px;margin-top:auto}
+
+.bar{display:flex;height:8px;border-radius:999px;overflow:hidden;background:var(--hd);margin:6px 0}
+.bar i{display:block;height:100%;transition:width .3s ease}
+.bar.sm{height:6px;margin:6px 0 4px}
+
+.it{padding:11px 0;border-top:1px solid var(--line);display:grid;gap:7px}
+.it:first-child{border-top:0}
+.r1,.r2{display:flex;gap:8px;align-items:center}
+.r2{flex-wrap:wrap}
+.t,.nv{
+  flex:1;min-width:0;padding:9px 12px;border:1px solid var(--line);
+  border-radius:var(--radius-sm);background:var(--cell);color:var(--ink);font:inherit;font-size:14px
+}
+.t:focus,.u:focus-within,.sel:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.u{
+  display:flex;align-items:center;gap:6px;flex:1;min-width:120px;
+  border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--cell);
+  padding-left:10px;color:var(--mut);font-weight:600;font-size:13px
+}
+.u input{
+  border:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:600;
+  padding:9px 8px 9px 0;width:100%;min-width:0;outline:none
+}
+.sel{
+  border:1px solid var(--line);background:var(--cell);color:var(--ink);
+  border-radius:var(--radius-sm);padding:9px 11px;font:inherit;font-size:13px;font-weight:600
+}
+.btn{
+  border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;font-weight:600;
+  cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease
+}
+.btn:hover{border-color:var(--acc);color:var(--acc);background:var(--cell)}
+.pri{background:var(--grad-main);border:0;color:#fff;box-shadow:0 4px 14px -4px rgba(109,40,217,.5)}
+.pri:hover{filter:brightness(1.06);color:var(--card)}
+
+.quick-btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.quick-btn{
+  background:var(--card);border:1px solid var(--line);color:var(--ink);
+  padding:5px 10px;border-radius:9px;font:inherit;font-size:12px;font-weight:600;
+  cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease
+}
+.quick-btn:hover{border-color:var(--acc);color:var(--acc);background:var(--acc-soft)}
+.quick-btn.on{background:var(--acc);border-color:var(--acc);color:var(--card)}
+
+.x{
+  border:0;background:none;color:var(--mut);font-size:18px;line-height:1;
+  padding:4px 8px;border-radius:7px;cursor:pointer
+}
+.x:hover{color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+@media(max-width:420px){.g2{grid-template-columns:1fr}}
+
+label{display:block;font-size:12px;font-weight:600;color:var(--mut)}
+label input,label select{
+  display:block;width:100%;margin-top:4px;padding:9px 12px;
+  border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--cell);
+  color:var(--ink);font:inherit;font-size:14px
+}
+.lg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:6px}
+.lg span{display:inline-flex;align-items:center;gap:6px}
+.lg span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+
+#toast{
+  position:fixed;left:50%;transform:translateX(-50%) translateY(10px);
+  bottom:calc(74px + env(safe-area-inset-bottom,0px));
+  background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;
+  font-size:13px;font-weight:600;opacity:0;
+  transition:opacity .18s ease,transform .2s ease;
+  pointer-events:none;z-index:40;box-shadow:var(--shadow-md);
+  display:flex;align-items:center;gap:8px;white-space:nowrap
+}
+@media(min-width:960px){#toast{bottom:22px}}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast button{
+  background:transparent;border:0;color:var(--acc);font-weight:700;
+  margin-left:4px;cursor:pointer;font:inherit;text-decoration:underline;pointer-events:auto
+}
+
+.hero{
+  background:var(--grad-card),var(--card);border:1px solid var(--line);
+  border-left:4px solid var(--vivid-pink);color:var(--ink);box-shadow:var(--shadow-sm)
+}
+.hero small{color:var(--mut)}
+.v2{font-size:34px;font-weight:700;line-height:1.12;margin:6px 0;letter-spacing:-0.025em;color:var(--ink)}
+.v2 small{font-size:14px;font-weight:500;color:var(--mut)}
+
+.dd{
+  display:flex;gap:6px;align-items:center;white-space:nowrap;
+  font-size:12px;font-weight:600;color:var(--mut);cursor:pointer
+}
+.dd input{display:inline-block;width:16px;height:16px;margin:0;padding:0;accent-color:var(--acc)}
+
+.lg2{
+  display:grid;grid-template-columns:46px minmax(0,1fr) auto auto;
+  gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px
+}
+.lg2:first-child{border-top:0}
+.cp{
+  display:grid;grid-template-columns:1fr auto;gap:2px 10px;
+  padding:8px 0;border-top:1px solid var(--line)
+}
+.cp:first-child{border-top:0}
+.cp small{grid-column:1/-1}
+
+.map-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:8px}
+@media(min-width:640px){.map-grid{grid-template-columns:1fr 1fr}}
+.map-box{
+  background:var(--cell);border:1px solid var(--line);border-radius:var(--radius-md);
+  padding:13px;display:flex;flex-direction:column;gap:6px
+}
+.map-box.rec{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.map-pill{
+  display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.05em;padding:3px 8px;border-radius:999px;
+  background:var(--acc-soft);color:var(--acc);width:fit-content
+}
+.map-pill.cons{background:color-mix(in srgb,var(--l2) 12%,transparent);color:var(--l2)}
+.map-pill.lib{background:color-mix(in srgb,var(--free) 12%,transparent);color:var(--free)}
+.preview-box{
+  margin-top:8px;padding:10px 12px;border-radius:var(--radius-sm);
+  background:var(--card);border:1px dashed var(--line);font-size:13px
+}
+
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:10px}
+.cal-wd{text-align:center;font-size:11px;font-weight:700;color:var(--mut);padding:4px 0}
+.cal-day{
+  position:relative;border:1px solid var(--line);background:var(--cell);color:var(--ink);
+  border-radius:9px;padding:7px 4px;min-height:44px;font:inherit;font-size:13px;font-weight:600;
+  cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px
+}
+.cal-day:hover{border-color:var(--acc)}
+.cal-day.today{border-color:var(--acc-2)}
+.cal-day.sel{background:var(--acc);color:var(--card);border-color:var(--acc);font-weight:700}
+.cal-dots{display:flex;gap:3px;height:5px}
+.cal-dots i{width:5px;height:5px;border-radius:50%;background:var(--acc);display:block}
+.cal-day.sel .cal-dots i{background:var(--card)}
+
+.task-row{
+  display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:14px
+}
+.task-row:first-child{border-top:0}
+.task-row input[type="checkbox"]{width:17px;height:17px;accent-color:var(--acc);cursor:pointer;flex:none}
+.task-txt{flex:1;min-width:0;word-break:break-word}
+.task-txt.done{text-decoration:line-through;color:var(--mut)}
+
+.empty-state{
+  text-align:center;padding:18px 14px;border:1px dashed var(--line);
+  border-radius:var(--radius-md);color:var(--mut);font-size:13px
+}
+.icon-svg{width:16px;height:16px;vertical-align:-3px;fill:currentColor;display:inline-block;flex:none}
+
+.mode-switch{
+  display:grid;grid-template-columns:1fr 1fr;gap:4px;
+  background:var(--cell);padding:3px;border-radius:var(--radius-sm);border:1px solid var(--line);margin-bottom:12px
+}
+.mode-btn{
+  border:0;background:transparent;color:var(--mut);padding:7px;border-radius:7px;
+  font:inherit;font-size:13px;font-weight:600;cursor:pointer
+}
+.mode-btn.on.gasto{background:var(--acc);color:var(--card);font-weight:700}
+.mode-btn.on.guarda{background:var(--ok);color:var(--card);font-weight:700}
+
+.step-block{
+  display:grid;gap:8px;padding:12px;border-radius:var(--radius-md);
+  background:var(--cell);border:1px solid var(--line);margin-bottom:10px
+}
+.step-label{
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--mut)
+}
+.magic-box{
+  display:flex;gap:8px;align-items:center;
+  background:var(--card);border:1px solid var(--line);
+  border-radius:9px;padding:5px 10px
+}
+.magic-box input{
+  border:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;
+  width:100%;outline:none;padding:3px 0
+}
+.magic-preview{font-size:12px;color:var(--mut);min-height:14px}
+
+.cat-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.cat-chips::-webkit-scrollbar{display:none}
+.cat-chip{
+  flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  padding:5px 11px;border-radius:999px;font:inherit;font-size:12px;font-weight:600;
+  cursor:pointer
+}
+.cat-chip.on{background:var(--acc-soft);border-color:var(--acc);color:var(--acc);font-weight:700}
+
+.repeat-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:var(--cell);border:1px solid var(--line);border-radius:9px;
+  padding:7px 11px;margin-bottom:10px;font-size:12px
+}
+
+.impact-line{
+  font-size:12px;border-radius:var(--radius-sm);padding:9px 12px;margin-bottom:10px;border:1px solid var(--line);
+  background:var(--cell)
+}
+.impact-line.sem-ok{border-color:color-mix(in srgb,var(--ok) 35%,transparent);background:color-mix(in srgb,var(--ok) 8%,var(--card))}
+.impact-line.sem-warn{border-color:color-mix(in srgb,var(--warn) 40%,transparent);background:color-mix(in srgb,var(--warn) 9%,var(--card))}
+.impact-line.sem-bad{border-color:color-mix(in srgb,var(--bad) 40%,transparent);background:color-mix(in srgb,var(--bad) 9%,var(--card))}
+
+.calc-box{
+  display:grid;gap:10px;margin-top:8px;
+  background:var(--cell);border:1px solid var(--line);border-radius:var(--radius-md);padding:12px
+}
+.calc-box-head{
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap
+}
+.calc-box-head b{font-size:14px;font-weight:700;color:var(--ink)}
+.calc-result{
+  font-size:13px;padding:8px 11px;border-radius:9px;
+  background:var(--card);border:1px solid var(--line)
+}
+
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+
+/* MOBILE CLEAN LAYOUT POLISH */
+@media(max-width:640px){
+  .top{padding:10px 14px}
+  .top h1{font-size:16px}
+  .app-shell{padding:12px 12px 96px}
+  .card,details.card{padding:15px;border-radius:15px;margin-bottom:12px}
+  .v2{font-size:30px}
+  .r1,.r2{flex-direction:column;align-items:stretch;gap:8px}
+  .r2 .u,.r2 .sel,.r2 .t,.r2 .btn{width:100%;min-width:0}
+  .r2 .x{align-self:flex-end;margin-top:-2px}
+  .bx{gap:11px;padding:12px}
+  .tl{min-height:108px;padding:12px}
+  .tl .v{font-size:17px}
+  .lg2{grid-template-columns:42px minmax(0,1fr) auto auto;gap:6px;font-size:13px}
+  .cal-day{min-height:38px;padding:5px 2px;font-size:12px}
+  nav.bottom-nav{padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+  nav.bottom-nav button{font-size:10px;padding:6px 1px;gap:2px}
+  nav.bottom-nav button svg{width:17px;height:17px}
+}
+
+
+.date-row{display:flex;gap:8px;align-items:center}
+.date-row .sel{flex:1;min-width:0;padding:8px 10px;font-size:13px}
+.date-quick-pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:none}
+@media(max-width:640px){
+  .date-row{flex-direction:column;align-items:stretch}
+  .date-quick-pair{width:100%}
+}
+
+</style>
+</head>
+<body>
+<header class="top-bar">
+  <div class="top">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <div>
+        <h1>GR Planilha</h1>
+        <div class="top-summary">Entrada <b id="h1"></b> &middot; Livre <b id="h2"></b></div>
+      </div>
+    </div>
+    <button class="icon-btn" id="themeToggle" onclick="toggleTheme()" aria-label="Alternar tema"></button>
+  </div>
+</header>
+
+<div class="app-shell">
+  <aside class="sidebar" aria-label="Menu lateral">
+    <div class="sidebar-title">Painel GR</div>
+    <button class="side-btn" data-t="hoje" onclick="show('hoje')"><span>Hoje</span><span class="side-badge" id="sb-hoje"></span></button>
+    <button class="side-btn" data-t="flx" onclick="show('flx')"><span>Fluxo (5 Etapas)</span><span class="side-badge" id="sb-flx"></span></button>
+    <button class="side-btn" data-t="mtx" onclick="show('mtx')"><span>Matriz &amp; Exemplo</span><span class="side-badge" id="sb-mtx"></span></button>
+    <button class="side-btn" data-t="map" onclick="show('map')"><span>Caixinhas &amp; Metas</span><span class="side-badge" id="sb-map"></span></button>
+    <button class="side-btn" data-t="prd" onclick="show('prd')"><span>Calendário &amp; Trabalho</span><span class="side-badge" id="sb-prd"></span></button>
+    <button class="side-btn" data-t="aj" onclick="show('aj')"><span>Ajustes &amp; Salário</span><span class="side-badge">2026</span></button>
+  </aside>
+  <main class="content-col">
+    <div id="v"></div>
+  </main>
+</div>
+
+<nav class="bottom-nav" aria-label="Navegação inferior">
+  <button data-t="hoje" onclick="show('hoje')" aria-label="Hoje">
+    <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
+    <span>Hoje</span>
+  </button>
+  <button data-t="flx" onclick="show('flx')" aria-label="Fluxo">
+    <svg viewBox="0 0 24 24"><path d="M12 2L6 9h4v6H6l6 7 6-7h-4V9h4l-6-7z"/></svg>
+    <span>Fluxo</span>
+  </button>
+  <button data-t="mtx" onclick="show('mtx')" aria-label="Matriz">
+    <svg viewBox="0 0 24 24"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/></svg>
+    <span>Matriz</span>
+  </button>
+  <button data-t="map" onclick="show('map')" aria-label="Caixinhas">
+    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+    <span>Caixinhas</span>
+  </button>
+  <button data-t="prd" onclick="show('prd')" aria-label="Rotina">
+    <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+    <span>Rotina</span>
+  </button>
+  <button data-t="aj" onclick="show('aj')" aria-label="Ajustes">
+    <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.49.49 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 00-.48-.41h-3.84a.48.48 0 00-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 00-.59.22L2.74 8.87a.48.48 0 00.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.26.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+    <span>Ajustes</span>
+  </button>
+</nav>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const K = 'gr_planilha_v1';
+const $ = s => document.querySelector(s);
+const R = v => (v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const N = v => parseFloat(v) || 0;
+const sum = a => a.reduce((s, x) => s + (+x || 0), 0);
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+const LV = { c: 1, r: 2, m: 2, f: 3, s: 4 };
+const LC = ['', 'var(--l1)', 'var(--l2)', 'var(--l3)', 'var(--l4)'];
+const LN = ['', 'Crítico', 'Estratégico', 'Flexível', 'Supérfluo'];
+const LD = [
+  '',
+  'Urgente e importante. Sobrevivência: moradia, comida, saúde.',
+  'Importante, não urgente. Futuro: investimentos e reserva.',
+  'Urgente, não importante. Compromissos correntes ajustáveis.',
+  'Nem urgente, nem importante. Delivery e impulso: os primeiros a cortar.'
+];
+const KS = [['c', 'N1 Crítico'], ['r', 'N2 Reserva'], ['m', 'N2 Meta'], ['f', 'N3 Flexível'], ['s', 'N4 Supérfluo']];
+
+let sq = 0;
+const uid = () => Date.now().toString(36) + (sq++).toString(36);
+const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const I = (n, v, k, dd) => ({ id: uid(), n, v, k, dd: dd ? 1 : 0 });
+
+const MAP_PLANS = [
+  {
+    id: 'rec-cons', group: 'recomendado', mode: 'conservador', tag: 'Recomendado · Conservador',
+    title: 'Escudo Equilibrado',
+    desc: 'Corta 30% dos supérfluos e envia metade da sobra para a reserva de emergência.',
+    cutS: 0.3, shiftToReserve: 50
+  },
+  {
+    id: 'rec-lib', group: 'recomendado', mode: 'liberdade', tag: 'Recomendado · Liberdade',
+    title: 'Avanço Inteligente',
+    desc: 'Corta 35% dos supérfluos e direciona o ganho para metas de estudo e objetivos.',
+    cutS: 0.35, shiftToGoal: 55
+  },
+  {
+    id: 'cons-f1', group: 'conservador_forte', mode: 'conservador', tag: 'Conservador Forte 1/3',
+    title: 'Trava Máxima de Segurança',
+    desc: 'Corta 75% dos supérfluos e 25% dos flexíveis para blindar a reserva.',
+    cutS: 0.75, cutF: 0.25, shiftToReserve: 70
+  },
+  {
+    id: 'cons-f2', group: 'conservador_forte', mode: 'conservador', tag: 'Conservador Forte 2/3',
+    title: 'Modo Sobrevivência & Caixa',
+    desc: 'Corta 80% dos supérfluos e 30% dos flexíveis focando 100% na reserva.',
+    cutS: 0.8, cutF: 0.3, shiftToReserve: 85
+  },
+  {
+    id: 'cons-f3', group: 'conservador_forte', mode: 'conservador', tag: 'Conservador Forte 3/3',
+    title: 'Zero Risco Mensal',
+    desc: 'Reduz 70% dos supérfluos e 20% dos flexíveis para acelerar a meta de 6 meses.',
+    cutS: 0.7, cutF: 0.2, shiftToReserve: 75
+  },
+  {
+    id: 'lib-f1', group: 'liberdade_forte', mode: 'liberdade', tag: 'Liberdade Forte 1/3',
+    title: 'Turbo de Conquista',
+    desc: 'Corta 75% dos supérfluos e 25% dos flexíveis para acelerar metas de médio prazo.',
+    cutS: 0.75, cutF: 0.25, shiftToGoal: 80
+  },
+  {
+    id: 'lib-f2', group: 'liberdade_forte', mode: 'liberdade', tag: 'Liberdade Forte 2/3',
+    title: 'Aceleração Radical de Metas',
+    desc: 'Reduz 85% dos supérfluos e 30% dos flexíveis direcionando o máximo às metas.',
+    cutS: 0.85, cutF: 0.3, shiftToGoal: 90
+  },
+  {
+    id: 'lib-f3', group: 'liberdade_forte', mode: 'liberdade', tag: 'Liberdade Forte 3/3',
+    title: 'Salto de Autonomia',
+    desc: 'Corta 70% dos supérfluos e 20% dos flexíveis dividindo impulso entre metas e reserva.',
+    cutS: 0.7, cutF: 0.2, shiftToGoal: 65, shiftToReserve: 25
+  }
+];
+
+const EXAMPLE_SEED = () => {
+  const it = [
+    I('Alimentação essencial', 220, 'c', 1),
+    I('Reserva de emergência', 100, 'r'),
+    I('Meta de estudo ou projeto', 80, 'm'),
+    I('Lazer ajustável', 60, 'f', 1),
+    I('Delivery / impulso', 50, 's', 1)
+  ];
+  const todayStr = ymd(new Date());
+  return {
+    liq: 1000,
+    r: { bruto: 1200, extra: 0, dep: 0, vt: 1, vr: 0, saude: 0, outros: 0 },
+    sel: it[0].id,
+    it,
+    log: [{ id: uid(), d: todayStr, it: it[0].id, v: 22, n: 'Exemplo de lançamento' }],
+    theme: 'auto',
+    stylePreset: 'clean',
+    selectedDay: todayStr,
+    calTasks: { [todayStr]: [{ id: uid(), text: 'Criar primeiro item da matriz', done: false }] },
+    workTasks: [{ id: uid(), text: 'Definir prioridade principal do dia', area: 'Foco', done: false }],
+    subs: [
+      { id: uid(), name: 'Streaming / Música', price: 29.9, active: true },
+      { id: uid(), name: 'Nuvem / Apps', price: 14.9, active: true }
+    ],
+    jars: [
+      { id: uid(), name: 'Reserva de emergência', saved: 0, target: 1000 },
+      { id: uid(), name: 'Viagem ou projeto', saved: 0, target: 600 }
+    ],
+    bills: [
+      { id: uid(), name: 'Aluguel / moradia', amount: 0, dueDay: 10, paid: false },
+      { id: uid(), name: 'Cartão / parcela do mês', amount: 0, dueDay: 20, paid: false }
+    ],
+    history: [{ id: uid(), at: todayStr, area: 'Exemplo', msg: 'Matriz base carregada como modelo simples' }],
+    activeMapId: null,
+    previewMapId: null
+  };
+};
+
+const DEF = () => EXAMPLE_SEED();
+
+let st = DEF();
+try {
+  const s = localStorage.getItem(K);
+  if (s) {
+    const parsed = JSON.parse(s);
+    st = Object.assign(DEF(), parsed, {
+      r: Object.assign(DEF().r, parsed.r || {}),
+      calTasks: parsed.calTasks || DEF().calTasks,
+      workTasks: Array.isArray(parsed.workTasks) ? parsed.workTasks : DEF().workTasks,
+      subs: Array.isArray(parsed.subs) ? parsed.subs : DEF().subs,
+      jars: Array.isArray(parsed.jars) ? parsed.jars : DEF().jars,
+      bills: Array.isArray(parsed.bills) ? parsed.bills : DEF().bills,
+      history: Array.isArray(parsed.history) ? parsed.history : DEF().history
+    });
+  }
+} catch (e) {}
+
+const save = () => {
+  try { localStorage.setItem(K, JSON.stringify(st)); } catch (e) {}
+};
+
+const addHistory = (area, msg) => {
+  st.history.unshift({ id: uid(), at: ymd(new Date()), area, msg });
+  st.history = st.history.slice(0, 60);
+};
+
+const svgIcon = name => {
+  const icons = {
+    shield: '<svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>',
+    chart: '<svg class="icon-svg" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>',
+    check: '<svg class="icon-svg" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>',
+    alert: '<svg class="icon-svg" viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>'
+  };
+  return icons[name] || '';
+};
+
+const applyTheme = () => {
+  if (st.theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  else if (st.theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+  else document.documentElement.removeAttribute('data-theme');
+
+  const btn = $('#themeToggle');
+  if (btn) {
+    btn.innerHTML = st.theme === 'dark'
+      ? '<svg viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></svg>'
+      : st.theme === 'light'
+      ? '<svg viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></svg>'
+      : '<svg viewBox="0 0 24 24"><path d="M12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6zm0-10c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zM12 4V2M12 22v-2M4.93 4.93L3.51 3.51M20.49 20.49l-1.42-1.42M2 12h2M20 12h2M4.93 19.07l-1.42 1.42M20.49 3.51l-1.42 1.42"/></svg>';
+  }
+};
+
+const toggleTheme = () => {
+  st.theme = st.theme === 'auto' ? 'dark' : st.theme === 'dark' ? 'light' : 'auto';
+  save();
+  applyTheme();
+};
+
+const inss = g => {
+  let t = 0, p = 0;
+  for (const [l, r] of [[1621, .075], [2902.84, .09], [4354.27, .12], [8475.55, .14]]) {
+    if (g > p) { t += (Math.min(g, l) - p) * r; p = l; }
+  }
+  return t;
+};
+const irrf = (g, i, d) => {
+  const b = Math.max(0, g - Math.max(i + d * 189.59, 607.2));
+  const t = b <= 2428.8 ? 0 : b <= 2826.65 ? b * .075 - 182.16 : b <= 3751.05 ? b * .15 - 394.16 : b <= 4664.68 ? b * .225 - 675.49 : b * .275 - 908.73;
+  return Math.max(0, t - Math.max(0, g <= 5000 ? t : g <= 7350 ? 978.62 - .133145 * g : 0));
+};
+const hol = () => {
+  const r = st.r, g = r.bruto + r.extra, i = inss(g), vt = r.vt ? r.bruto * .06 : 0, ir = irrf(g, i, r.dep);
+  return { g, i, ir, vt, liq: Math.max(0, g - i - ir - vt - r.vr - r.saude - r.outros) };
+};
+
+let M = {};
+function calc() {
+  const sm = ks => sum(st.it.filter(x => ks.includes(x.k)).map(x => x.v));
+  const L = st.liq, N1 = sm('c'), R3 = sm('r'), R4 = sm('m'), N3 = sm('f'), N4 = sm('s');
+  let rem = L;
+  const b2 = Math.min(rem, N1); rem -= b2;
+  const b3 = Math.min(rem, R3); rem -= b3;
+  const b4 = Math.min(rem, R4); rem -= b4;
+  const out = N3 + N4;
+  const def = Math.max(0, N1 + R3 + R4 + out - L);
+  const cl = [], cu = {};
+  let need = def;
+  [['s', 1], ['f', .5]].forEach(([k, f]) => {
+    st.it.map((x, i) => [x, i])
+      .filter(a => a[0].k === k)
+      .sort((a, b) => b[0].v - a[0].v)
+      .forEach(([x, i]) => {
+        if (need > .005) {
+          const c = Math.min(x.v * f, need);
+          if (c > .005) { cl.push({ i, c }); cu[i] = c; need -= c; }
+        }
+      });
+  });
+  const Dt = new Date(), ym = ymd(Dt).slice(0, 7), sp = {};
+  st.log.forEach(l => { if (l.d.startsWith(ym)) sp[l.it] = (sp[l.it] || 0) + l.v; });
+  const rs = ks => sum(st.it.filter(x => ks.includes(x.k)).map(x => sp[x.id] || 0));
+  const livre = rem - out;
+  const dias = new Date(Dt.getFullYear(), Dt.getMonth() + 1, 0).getDate() - Dt.getDate() + 1;
+  const pool = sum(st.it.filter(x => x.dd && !'rm'.includes(x.k)).map(x => Math.max(0, x.v - (sp[x.id] || 0)))) + Math.max(0, livre);
+  M = {
+    L, N1, R3, R4, N3, N4, b2, b3, b4, rem, out, def, livre,
+    cl, cu, left: need > .005 ? need : 0, s1: Math.max(0, N1 - b2),
+    sp, a1: rs('c'), a2: rs('r'), a3: rs('m'), a4: rs('fs'),
+    dias, pool, pd: pool / Math.max(1, dias)
+  };
+}
+
+const LT = n => n === 1 ? M.N1 : n === 2 ? M.R3 + M.R4 : n === 3 ? M.N3 : M.N4;
+const pc = v => M.L > 0 ? Math.round(v / M.L * 100) + '%' : '–';
+
+let cells = [], tab = 'hoje';
+const C = (f, c = '') => { cells.push(f); return `<span class="${c}" data-c="${cells.length - 1}"></span>`; };
+
+function paint() {
+  document.querySelectorAll('[data-c]').forEach(e => { e.innerHTML = cells[e.dataset.c](); });
+  $('#h1').textContent = R(M.L);
+  const s = $('#h2');
+  s.textContent = R(M.livre);
+  s.className = M.livre < 0 ? 'bad' : 'ok';
+  const sbH = $('#sb-hoje'), sbF = $('#sb-flx'), sbM = $('#sb-mtx'), sbP = $('#sb-prd');
+  if (sbH) sbH.textContent = R(M.pd) + '/d';
+  if (sbF) sbF.textContent = M.def > .005 ? 'Déficit' : 'Ok';
+  if (sbM) sbM.textContent = st.it.length + ' itens';
+  if (sbP) sbP.textContent = st.workTasks.filter(t => !t.done).length + ' trab.';
+  const sbJ = $('#sb-map');
+  if (sbJ) sbJ.textContent = st.jars.length + ' caixas';
+}
+
+const S = (p, v, t) => {
+  let o = st;
+  for (let i = 0; i < p.length - 1; i++) o = o[p[i]];
+  o[p[p.length - 1]] = t ? v : N(v);
+  calc(); paint(); save();
+};
+
+const NI = (p, v) => `<input type="number" inputmode="decimal" step="any" placeholder="0" value="${v ? v : ''}" oninput='S(${JSON.stringify(p)},this.value)'>`;
+
+let toastTimer = null;
+const flash = m => {
+  const t = $('#toast');
+  t.innerHTML = esc(m);
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+};
+
+const upd = () => { calc(); save(); render(); };
+const show = t => { tab = t; render(); window.scrollTo(0, 0); };
+const go = n => {
+  const el = $('#lv' + n);
+  if (el) { el.open = true; el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+};
+
+const addIt = n => {
+  const k = ['', 'c', 'm', 'f', 's'][n];
+  st.it.push(I('Novo item', 0, k));
+  addHistory('Finanças', `Adicionado item do Nível ${n}`);
+  upd();
+};
+const rm = i => {
+  const item = st.it[i];
+  if (!item) return;
+  st.it.splice(i, 1);
+  st.log = st.log.filter(l => l.it !== item.id);
+  addHistory('Finanças', `Removido item "${item.n}"`);
+  upd();
+};
+const mv = (i, k) => {
+  st.it[i].k = k;
+  addHistory('Finanças', `Movido "${st.it[i].n}" para ${k.toUpperCase()}`);
+  upd();
+};
+function applyCuts() {
+  M.cl.forEach(({ i, c }) => {
+    st.it[i].v = Math.max(0, +(st.it[i].v - c).toFixed(2));
+  });
+  addHistory('Finanças', 'Aplicados cortes indolores sugeridos pela cascata');
+  upd();
+  flash('Cortes aplicados');
+}
+
+let rb = null;
+const reset = (b, z) => {
+  if (rb !== b) {
+    rb = b;
+    const t = b.textContent;
+    b.textContent = 'Toque de novo para confirmar';
+    setTimeout(() => { if (rb === b) { rb = null; b.textContent = t; } }, 3500);
+    return;
+  }
+  rb = null;
+  st = z ? Object.assign(DEF(), { liq: 0, it: [], log: [], calTasks: {}, workTasks: [] }) : EXAMPLE_SEED();
+  addHistory('Sistema', z ? 'Planilha limpa do zero' : 'Exemplo base da matriz carregado');
+  upd();
+  flash(z ? 'Planilha limpa' : 'Exemplo carregado');
+};
+
+const useCalc = () => {
+  st.liq = +hol().liq.toFixed(2);
+  addHistory('Finanças', `Entrada líquida definida via cálculo fácil: ${R(st.liq)}`);
+  upd();
+  flash('Entrada líquida atualizada');
+};
+
+/* Fluxo */
+const cupSvg = (p, c) => {
+  const safeP = Number.isFinite(p) ? Math.max(0, Math.min(100, p)) : 0;
+  const fillH = Math.round((safeP / 100) * 44);
+  const fillY = 54 - fillH;
+  return `<svg width="54" height="68" viewBox="0 0 54 68" aria-hidden="true" style="flex:none">
+    <defs>
+      <clipPath id="cupClip-${Math.round(safeP)}-${c.replace(/[^a-zA-Z0-9]/g,'')}">
+        <path d="M10 10 L44 10 L39 56 Q38.5 60 34 60 L20 60 Q15.5 60 15 56 Z"/>
+      </clipPath>
+    </defs>
+    <rect x="0" y="0" width="54" height="68" rx="12" fill="var(--cell)"/>
+    <g clip-path="url(#cupClip-${Math.round(safeP)}-${c.replace(/[^a-zA-Z0-9]/g,'')})">
+      <rect x="8" y="10" width="38" height="50" fill="var(--hd)"/>
+      <rect x="8" y="${fillY}" width="38" height="${fillH + 8}" fill="${c}" opacity="0.88"/>
+      ${fillH > 2 ? `<line x1="8" y1="${fillY}" x2="46" y2="${fillY}" stroke="var(--ink)" stroke-width="1.5" opacity="0.35"/>` : ''}
+    </g>
+    <path d="M10 10 L44 10 L39 56 Q38.5 60 34 60 L20 60 Q15.5 60 15 56 Z" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+  </svg>`;
+};
+const bx = (n, t, s, p, c, b) => `<div class="bx">${cupSvg(p, c)}<div class="bi"><b>${n}. ${t}</b><small>${s}</small>${b}</div></div>`;
+const pp = t => `<div class="pp"><i></i><small>${t}</small></div>`;
+const of = (a, b) => `<div class="v">${R(a)}<small> de ${R(b)}</small></div>`;
+
+const cascade = () => {
+  const m = M;
+  const p1 = m.L > 0 ? 100 : 0;
+  const p2 = m.N1 > 0 ? (m.b2 / m.N1) * 100 : 100;
+  const p3 = m.R3 > 0 ? (m.b3 / m.R3) * 100 : 100;
+  const p4 = m.R4 > 0 ? (m.b4 / m.R4) * 100 : 100;
+  const p5 = m.out > 0 ? (Math.max(0, m.rem) / m.out) * 100 : (m.rem > 0 ? 100 : 0);
+
+  return bx(1, 'Entrada líquida', 'Ponto de partida do mês', p1, 'var(--acc)', `<div class="v">${R(m.L)}</div>`)
+    + pp(`drena ${R(m.b2)} para os essenciais`)
+    + bx(2, 'Essenciais', 'Nível 1: sobrevivência', p2, 'var(--l1)', of(m.b2, m.N1) + (m.s1 > 0 ? `<small class="bad">Faltam ${R(m.s1)}</small>` : '') + `<small>Gasto real: ${R(m.a1)}</small>`)
+    + pp(`transborda ${R(m.L - m.b2)}`)
+    + bx(3, 'Segurança e reserva', 'Nível 2. Alvo: 6 meses de essenciais = ' + R(m.N1 * 6), p3, 'var(--l2)', of(m.b3, m.R3) + `<small>Guardado real: ${R(m.a2)}</small>`)
+    + pp(`transborda ${R(m.L - m.b2 - m.b3)}`)
+    + bx(4, 'Metas e objetivos', 'Nível 2: sonhos de médio e longo prazo', p4, 'var(--l2)', of(m.b4, m.R4) + `<small>Guardado real: ${R(m.a3)}</small>`)
+    + pp(`transborda ${R(m.rem)}`)
+    + bx(5, 'Estilo de vida e livre', 'Saldo real, sem culpa', p5, 'var(--free)', `<div class="v ${m.livre < 0 ? 'bad' : 'ok'}">${R(m.livre)}</div><small>Chegam ${R(m.rem)}, menos ${R(m.out)} dos níveis 3 e 4</small><small>Gasto real nos níveis 3 e 4: ${R(m.a4)}</small>`);
+};
+
+const alr = () => {
+  const m = M, sh = m.def > .005;
+  let b = '', c = m.s1 > 0 ? 'bad' : sh ? 'warn' : 'ok';
+  let h = m.s1 > 0 ? `Nem os essenciais fecham: faltam <b>${R(m.s1)}</b>` : sh ? `O mês fecha no vermelho em <b>${R(m.def)}</b>` : `Mês no azul: <b>${R(m.livre)}</b> livres, sem culpa`;
+  if (sh && m.cl.length) {
+    b += `<p>Cortes indolores, do menos importante ao mais:</p><ul>${m.cl.map(({ i, c }) => `<li>${esc(st.it[i].n)}: −${R(c)} <small>(nível ${LV[st.it[i].k]})</small></li>`).join('')}</ul><button class="btn pri" onclick="applyCuts()">Aplicar cortes</button>`;
+  }
+  if (sh && m.left > 0) {
+    b += `<p>Ainda faltam <b>${R(m.left)}</b>. Reduza as metas (nível 2) ou renegocie contas do nível 1.</p>`;
+  }
+  if (!sh && m.N4 > 0) {
+    b += `<p class="m">Supérfluos: ${R(m.N4)} por mês (${pc(m.N4)}). São os primeiros a cortar se o mês apertar.</p>`;
+  }
+  return `<div class="al ${c}"><b>${h}</b>${b}</div>`;
+};
+
+const flx = () => `${C(alr)}${C(cascade)}`;
+
+/* Matriz */
+const tile = n => `<button class="tl" style="--c:${LC[n]}" onclick="go(${n})"><small>Nível ${n}</small><b>${LN[n]}</b><span class="v">${C(() => R(LT(n)))}</span>${C(() => `<div class="bar"><i style="width:${Math.min(100, M.L ? LT(n) / M.L * 100 : 0)}%;background:${LC[n]}"></i></div><small>${pc(LT(n))} do líquido</small>`)}</button>`;
+
+const share = () => {
+  const tt = M.N1 + M.R3 + M.R4 + M.N3 + M.N4;
+  const d = Math.max(M.L, tt, 1);
+  return [[M.N1, 'var(--l1)'], [M.R3 + M.R4, 'var(--l2)'], [M.N3, 'var(--l3)'], [M.N4, 'var(--l4)'], [Math.max(0, M.L - tt), 'var(--free)']]
+    .map(x => `<i style="width:${x[0] / d * 100}%;background:${x[1]}"></i>`).join('');
+};
+
+const sav = k => 'rm'.includes(k);
+const tgdd = i => { st.it[i].dd = st.it[i].dd ? 0 : 1; upd(); };
+
+const row = (x, i) => `<div class="it">
+  <div class="r1">
+    <input class="t" value="${esc(x.n)}" oninput='S(${JSON.stringify(['it', i, 'n'])},this.value,1)' aria-label="Nome">
+    <button class="x" onclick="rm(${i})" aria-label="Remover">×</button>
+  </div>
+  <div class="r2">
+    <div class="u">R$ ${NI(['it', i, 'v'], x.v)}</div>
+    <select class="sel" onchange="mv(${i},this.value)" aria-label="Nível">${KS.map(k => `<option value="${k[0]}" ${x.k === k[0] ? 'selected' : ''}>${k[1]}</option>`).join('')}</select>
+    ${sav(x.k) ? '' : `<label class="dd"><input type="checkbox" ${x.dd ? 'checked' : ''} onchange="tgdd(${i})"> dia a dia</label>`}
+  </div>
+  ${C(() => {
+    const s = M.sp[x.id] || 0, y = st.it[i], g = sav(y.k);
+    return `<div class="bar sm"><i style="width:${y.v ? Math.min(100, s / y.v * 100) : 0}%;background:${s > y.v && !g ? 'var(--bad)' : 'var(--acc)'}"></i></div><small>${g ? 'Guardado' : 'Gasto'} ${R(s)} de ${R(y.v)}</small>` + (M.cu[i] ? ` <small class="bad">Cortar −${R(M.cu[i])}</small>` : '');
+  })}
+</div>`;
+
+const lvl = n => `<details class="card" open id="lv${n}">
+  <summary><span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${LC[n]};margin-right:8px"></i>Nível ${n}: ${LN[n]} — <b>${C(() => R(LT(n)))}</b></span><span class="m">▾</span></summary>
+  <p class="m">${LD[n]}</p>
+  ${st.it.map((x, i) => LV[x.k] === n ? row(x, i) : '').join('') || `<div class="empty-state">Nenhum item neste nível. Clique em + Item para criar.</div>`}
+  <div class="row"><button class="btn" onclick="addIt(${n})">+ Item</button></div>
+</details>`;
+
+const exemploComoCriar = `<div class="card">
+  <h2>${svgIcon('shield')} Exemplo: como criar a sua matriz</h2>
+  <p class="m">Para montar sua matriz do zero sem complicação, crie 1 ou 2 itens por nível e ajuste o valor mensal:</p>
+  <ul style="margin:6px 0;padding-left:18px;font-size:14px">
+    <li><b>Nível 1 (Crítico):</b> o que garante a base do mês (ex.: alimentação, transporte).</li>
+    <li><b>Nível 2 (Estratégico):</b> escolha <b>Reserva</b> (segurança) ou <b>Meta</b> (objetivo).</li>
+    <li><b>Nível 3 (Flexível):</b> compromissos que dá para adaptar (marque <i>dia a dia</i> se quiser diluir no saldo diário).</li>
+    <li><b>Nível 4 (Supérfluo):</b> delivery e extras fáceis de reduzir quando precisar.</li>
+  </ul>
+</div>`;
+
+const cmp = () => {
+  const t = (l, a, ok, r) => `<div class="cp"><span>${l}</span><b class="${ok ? 'ok' : 'bad'}">${pc(a)}</b><small>${r}</small></div>`;
+  const f = M.R3 + M.R4;
+  return t('Essenciais (nível 1)', M.N1, M.N1 <= .5 * M.L, 'Referência de quem está organizado: até 50% do líquido')
+    + t('Futuro (nível 2)', f, f >= .2 * M.L, 'Referência: 20% ou mais')
+    + t('Supérfluos (nível 4)', M.N4, M.N4 <= .1 * M.L, 'Referência: até 10%');
+};
+
+const mtx = () => exemploComoCriar
+  + `<div class="mx"><span></span><small class="ax">Urgente</small><small class="ax">Não urgente</small><small class="ax vv">Importante</small>${tile(1)}${tile(2)}<small class="ax vv">Não importante</small>${tile(3)}${tile(4)}</div>`
+  + `<div class="card"><h2>${svgIcon('chart')} Para onde vai o líquido</h2>${C(share, 'bar')}<div class="lg"><span style="--c:var(--l1)">Nível 1</span><span style="--c:var(--l2)">Nível 2</span><span style="--c:var(--l3)">Nível 3</span><span style="--c:var(--l4)">Nível 4</span><span style="--c:var(--free)">Livre</span></div></div>`
+  + `<div class="card"><h2>Seu mês x referência</h2>${C(cmp)}</div>`
+  + [1, 2, 3, 4].map(lvl).join('');
+
+/* Caixinhas & Metas */
+function addJar() {
+  const nameEl = $('#jarNameInput');
+  const savedEl = $('#jarSavedInput');
+  const targetEl = $('#jarTargetInput');
+  const name = nameEl ? nameEl.value.trim() : '';
+  const saved = savedEl ? evalAmount(savedEl.value) : 0;
+  const target = targetEl ? Math.max(1, evalAmount(targetEl.value) || 500) : 500;
+  if (!name) return flash('Digite o nome da caixinha');
+  st.jars.push({ id: uid(), name, saved, target });
+  addHistory('Caixinhas', `Criou caixinha "${name}" (alvo ${R(target)})`);
+  save();
+  render();
+  flash('Caixinha criada');
+}
+
+function depositJar(id, delta) {
+  const j = st.jars.find(x => x.id === id);
+  if (!j) return;
+  j.saved = Math.max(0, +(j.saved + delta).toFixed(2));
+  addHistory('Caixinhas', `${delta >= 0 ? 'Guardou +' + R(delta) : 'Retirou ' + R(Math.abs(delta))} em "${j.name}"`);
+  save();
+  render();
+  flash(delta >= 0 ? `Guardado +${R(delta)} em ${j.name}` : `Retirado ${R(Math.abs(delta))} de ${j.name}`);
+}
+
+function delJar(id) {
+  st.jars = st.jars.filter(x => x.id !== id);
+  save();
+  render();
+}
+
+const mapView = () => {
+  const totalSaved = sum(st.jars.map(j => j.saved));
+  const totalTarget = sum(st.jars.map(j => j.target));
+  const overallPct = totalTarget > 0 ? Math.min(100, Math.round((totalSaved / totalTarget) * 100)) : 0;
+
+  return `<div class="card">
+    <h2>${svgIcon('shield')} Caixinhas &amp; Objetivos</h2>
+    <p class="m">Separe dinheiro por objetivo e acompanhe o avanço real. Total acumulado: <b class="ok">${R(totalSaved)}</b> de ${R(totalTarget)} (${overallPct}%).</p>
+
+    <div class="step-block" style="margin-top:10px">
+      <div class="step-label">Nova caixinha</div>
+      <div class="r2">
+        <input id="jarNameInput" class="t" placeholder="Ex.: Notebook, Viagem, Reserva" maxlength="40" onkeydown="if(event.key==='Enter')addJar()">
+        <div class="u">Já tem R$ <input id="jarSavedInput" type="text" inputmode="decimal" placeholder="0" onkeydown="if(event.key==='Enter')addJar()"></div>
+        <div class="u">Meta R$ <input id="jarTargetInput" type="text" inputmode="decimal" placeholder="500" onkeydown="if(event.key==='Enter')addJar()"></div>
+        <button class="btn pri" onclick="addJar()">Criar</button>
+      </div>
+    </div>
+
+    <div class="map-grid" style="margin-top:10px">
+      ${st.jars.length ? st.jars.map(j => {
+        const pct = j.target > 0 ? Math.min(100, Math.round((j.saved / j.target) * 100)) : 0;
+        const falta = Math.max(0, +(j.target - j.saved).toFixed(2));
+        return `<div class="map-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <b>${esc(j.name)}</b>
+            <button class="x" onclick="delJar('${j.id}')" aria-label="Remover caixinha">×</button>
+          </div>
+          <div class="v" style="font-size:18px">${R(j.saved)} <small>de ${R(j.target)} (${pct}%)</small></div>
+          <div class="bar sm"><i style="width:${pct}%;background:var(--ok)"></i></div>
+          <small>${falta > 0 ? `Faltam ${R(falta)} para atingir o alvo` : '<b class="ok">Meta concluída!</b>'}</small>
+          <div class="quick-btns" style="margin-top:4px">
+            <button type="button" class="quick-btn" onclick="depositJar('${j.id}', 20)">+R$ 20</button>
+            <button type="button" class="quick-btn" onclick="depositJar('${j.id}', 50)">+R$ 50</button>
+            <button type="button" class="quick-btn" onclick="depositJar('${j.id}', 100)">+R$ 100</button>
+            ${j.saved >= 20 ? `<button type="button" class="quick-btn" onclick="depositJar('${j.id}', -20)">−R$ 20</button>` : ''}
+          </div>
+        </div>`;
+      }).join('') : `<div class="empty-state">Nenhuma caixinha criada ainda. Crie uma acima para separar dinheiro por meta.</div>`}
+    </div>
+  </div>`;
+};
+
+/* Rotina */
+function selectCalDay(dateStr) { st.selectedDay = dateStr; save(); render(); }
+
+function addCalTask() {
+  const input = $('#calTaskInput');
+  if (!input) return;
+  const txt = input.value.trim();
+  if (!txt) return flash('Digite uma tarefa para o dia');
+  const day = st.selectedDay || ymd(new Date());
+  if (!st.calTasks[day]) st.calTasks[day] = [];
+  st.calTasks[day].push({ id: uid(), text: txt, done: false });
+  addHistory('Produtividade', `Tarefa em ${day.slice(8, 10)}/${day.slice(5, 7)}: "${txt}"`);
+  save(); render();
+  flash('Tarefa alocada no dia');
+}
+
+function toggleCalTask(day, id) {
+  const item = (st.calTasks[day] || []).find(t => t.id === id);
+  if (!item) return;
+  item.done = !item.done; save(); render();
+}
+
+function delCalTask(day, id) {
+  st.calTasks[day] = (st.calTasks[day] || []).filter(t => t.id !== id);
+  save(); render();
+}
+
+function addWorkTask() {
+  const input = $('#workTaskInput'), areaEl = $('#workAreaInput');
+  if (!input) return;
+  const txt = input.value.trim();
+  if (!txt) return flash('Digite uma tarefa de trabalho');
+  const area = areaEl ? areaEl.value : 'Foco';
+  st.workTasks.unshift({ id: uid(), text: txt, area, done: false });
+  addHistory('Trabalho', `Nova tarefa (${area}): "${txt}"`);
+  save(); render();
+  flash('Tarefa de trabalho adicionada');
+}
+
+function toggleWorkTask(id) {
+  const item = st.workTasks.find(t => t.id === id);
+  if (!item) return;
+  item.done = !item.done; save(); render();
+}
+
+function delWorkTask(id) {
+  st.workTasks = st.workTasks.filter(t => t.id !== id);
+  save(); render();
+}
+
+const renderCalendarCard = () => {
+  const now = new Date();
+  const yr = now.getFullYear(), mo = now.getMonth();
+  const firstDay = new Date(yr, mo, 1).getDay();
+  const daysInMonth = new Date(yr, mo + 1, 0).getDate();
+  const todayStr = ymd(now);
+  const selDay = st.selectedDay || todayStr;
+  const dayList = st.calTasks[selDay] || [];
+
+  let cellsHtml = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map(w => `<div class="cal-wd">${w}</div>`).join('');
+  for (let b = 0; b < firstDay; b++) cellsHtml += `<div></div>`;
+  for (let d = 1; d <= daysInMonth; d++) {
+    const ds = yr + '-' + String(mo + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    const tks = st.calTasks[ds] || [];
+    const pending = tks.filter(x => !x.done).length;
+    const cls = ['cal-day', ds === todayStr ? 'today' : '', ds === selDay ? 'sel' : ''].filter(Boolean).join(' ');
+    const dots = tks.length ? `<div class="cal-dots">${tks.slice(0, 4).map(x => `<i style="opacity:${x.done ? '.35' : '1'}"></i>`).join('')}</div>` : `<div class="cal-dots"></div>`;
+    cellsHtml += `<button class="${cls}" onclick="selectCalDay('${ds}')" aria-label="Dia ${d}, ${pending} pendentes"><span>${d}</span>${dots}</button>`;
+  }
+
+  return `<div class="card">
+    <h2>${svgIcon('chart')} Calendário &amp; Checklist do Dia (${selDay.slice(8, 10)}/${selDay.slice(5, 7)})</h2>
+    <div class="cal-grid">${cellsHtml}</div>
+    <div class="r2" style="margin-top:12px">
+      <input id="calTaskInput" class="t" placeholder="Alocar tarefa neste dia..." maxlength="90" onkeydown="if(event.key==='Enter')addCalTask()">
+      <button class="btn pri" onclick="addCalTask()">Alocar</button>
+    </div>
+    <div style="margin-top:10px">
+      ${dayList.length ? dayList.map(t => `<div class="task-row">
+        <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleCalTask('${selDay}','${t.id}')">
+        <span class="task-txt ${t.done ? 'done' : ''}">${esc(t.text)}</span>
+        <button class="x" onclick="delCalTask('${selDay}','${t.id}')" aria-label="Remover">×</button>
+      </div>`).join('') : `<div class="empty-state">Nenhuma tarefa alocada neste dia.</div>`}
+    </div>
+  </div>`;
+};
+
+const renderWorkCard = () => {
+  const doneCount = st.workTasks.filter(t => t.done).length;
+  return `<div class="card">
+    <h2>${svgIcon('check')} Checklist do Trabalho (${doneCount}/${st.workTasks.length})</h2>
+    <div class="r2">
+      <input id="workTaskInput" class="t" placeholder="Nova tarefa de trabalho..." maxlength="90" onkeydown="if(event.key==='Enter')addWorkTask()">
+      <select id="workAreaInput" class="sel">
+        <option value="Foco">Foco</option>
+        <option value="Alinhamento">Alinhamento</option>
+        <option value="Planejamento">Planejamento</option>
+        <option value="Urgente">Urgente</option>
+      </select>
+      <button class="btn pri" onclick="addWorkTask()">Adicionar</button>
+    </div>
+    <div style="margin-top:10px">
+      ${st.workTasks.length ? st.workTasks.map(t => `<div class="task-row">
+        <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleWorkTask('${t.id}')">
+        <span class="task-txt ${t.done ? 'done' : ''}"><b>[${esc(t.area)}]</b> ${esc(t.text)}</span>
+        <button class="x" onclick="delWorkTask('${t.id}')" aria-label="Remover">×</button>
+      </div>`).join('') : `<div class="empty-state">Checklist de trabalho vazio.</div>`}
+    </div>
+  </div>`;
+};
+
+const renderHistoryCard = () => `<div class="card">
+  <h2>${svgIcon('shield')} Histórico Geral</h2>
+  ${st.history.length ? st.history.slice(0, 12).map(h => `<div class="lg2" style="grid-template-columns:52px 86px minmax(0,1fr)">
+    <small>${h.at.slice(8, 10)}/${h.at.slice(5, 7)}</small>
+    <span class="m"><b>${esc(h.area)}</b></span>
+    <span>${esc(h.msg)}</span>
+  </div>`).join('') : `<div class="empty-state">Sem registros no histórico.</div>`}
+</div>`;
+
+const prd = () => renderCalendarCard() + renderWorkCard() + renderHistoryCard();
+
+/* Ajustes & Guia Atualizado & Termos / Privacidade / Cookies */
+
+const artSvgClean = () => `<svg width="96" height="56" viewBox="0 0 96 56" fill="none" aria-hidden="true">
+  <rect x="8" y="10" width="80" height="36" rx="8" stroke="var(--line)" stroke-width="1.5" fill="var(--cell)"/>
+  <rect x="18" y="20" width="28" height="5" rx="2.5" fill="var(--acc)"/>
+  <rect x="18" y="30" width="44" height="4" rx="2" fill="var(--mut)" opacity="0.45"/>
+  <circle cx="72" cy="28" r="8" stroke="var(--acc)" stroke-width="2"/>
+</svg>`;
+
+const artSvgPixel = () => `<svg width="96" height="56" viewBox="0 0 96 56" shape-rendering="crispEdges" aria-hidden="true">
+  <rect x="0" y="0" width="96" height="56" fill="#232028"/>
+  <!-- pixel coin / chest / star -->
+  <rect x="12" y="14" width="24" height="24" fill="#4d7c6f"/>
+  <rect x="16" y="18" width="16" height="16" fill="#7eb5a3"/>
+  <rect x="20" y="22" width="8" height="8" fill="#faf6ed"/>
+  <!-- pixel bars -->
+  <rect x="44" y="16" width="36" height="6" fill="#6b6399"/>
+  <rect x="44" y="26" width="24" height="6" fill="#b37424"/>
+  <rect x="44" y="36" width="30" height="4" fill="#7eb5a3"/>
+  <!-- 4-point pixel sparkle -->
+  <rect x="84" y="10" width="4" height="12" fill="#e0a44d"/>
+  <rect x="80" y="14" width="12" height="4" fill="#e0a44d"/>
+</svg>`;
+
+const artSvgAnime = () => `<svg width="96" height="56" viewBox="0 0 96 56" fill="none" aria-hidden="true">
+  <rect x="0" y="0" width="96" height="56" rx="8" fill="#252036"/>
+  <!-- soft horizon & crescent moon -->
+  <circle cx="72" cy="18" r="9" fill="#f3d6e4" opacity="0.92"/>
+  <circle cx="76" cy="15" r="8" fill="#252036"/>
+  <!-- stylized mountain & wind wave -->
+  <path d="M6 46 L34 20 L54 38 L68 27 L90 46 Z" fill="#3b3354"/>
+  <path d="M12 16 Q22 10 32 16" stroke="#8fa0f0" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+  <!-- sparkles -->
+  <path d="M22 24 L23.5 28 L27.5 29.5 L23.5 31 L22 35 L20.5 31 L16.5 29.5 L20.5 28 Z" fill="#f3d6e4"/>
+  <circle cx="52" cy="14" r="1.8" fill="#8fa0f0"/>
+</svg>`;
+
+const applyStylePreset = () => {
+  const p = st.stylePreset || 'clean';
+  document.documentElement.setAttribute('data-style', p);
+  const banner = $('#styleArtBanner');
+  if (!banner) return;
+  if (p === 'pixel') {
+    banner.innerHTML = `<div><div style="font-size:12px;font-weight:700;color:var(--acc)">MODO PIXEL · 16-BIT CALMO</div><div class="m" style="font-size:12px">Bordas marcadas e tons pastéis suaves para não cansar a vista.</div></div>${artSvgPixel()}`;
+  } else if (p === 'anime') {
+    banner.innerHTML = `<div><div style="font-size:12px;font-weight:700;color:var(--acc)">ESTILO ANIME · CREPÚSCULO</div><div class="m" style="font-size:12px">Atmosfera suave inspirada em cenários ilustrados e noites tranquilas.</div></div>${artSvgAnime()}`;
+  } else {
+    banner.innerHTML = '';
+  }
+};
+
+const setStylePreset = p => {
+  if (!['clean', 'pixel', 'anime'].includes(p)) return;
+  st.stylePreset = p;
+  addHistory('Estilo', `Tema alterado para ${p === 'pixel' ? 'Pixel' : p === 'anime' ? 'Anime' : 'Clean'}`);
+  save();
+    render();
+  flash(`Estilo ${p === 'pixel' ? 'Pixel' : p === 'anime' ? 'Anime' : 'Clean'} ativado`);
+};
+
+const renderStylePresetsCard = () => {
+  const p = st.stylePreset || 'clean';
+  const cards = [
+    {
+      id: 'clean',
+      name: 'Clean Editorial',
+      badge: p === 'clean' ? 'Ativo' : 'Padrão',
+      desc: 'Linhas limpas, papel quente e contraste equilibrado para leitura longa.',
+      art: artSvgClean()
+    },
+    {
+      id: 'pixel',
+      name: 'Pixel Calmo',
+      badge: p === 'pixel' ? 'Ativo' : '16-bit',
+      desc: 'Molduras em passo de pixel e cores retrô dessaturadas, sem neons agressivos.',
+      art: artSvgPixel()
+    },
+    {
+      id: 'anime',
+      name: 'Anime Crepúsculo',
+      badge: p === 'anime' ? 'Ativo' : 'Ilustrado',
+      desc: 'Tons lavanda, céu noturno e detalhes de ilustração de baixa fadiga ocular.',
+      art: artSvgAnime()
+    }
+  ];
+  return `<div class="card">
+    <h2>Temas &amp; Estilos Visuais</h2>
+    <p class="m">Escolha um estilo predefinido com ilustrações e paletas pensadas para conforto visual.</p>
+    <div class="preset-grid">
+      ${cards.map(c => `<button type="button" class="preset-card ${p === c.id ? 'on' : ''}" onclick="setStylePreset('${c.id}')">
+        <div class="preset-art-wrap">${c.art}</div>
+        <div class="preset-title"><span>${c.name}</span><span class="preset-badge">${c.badge}</span></div>
+        <small>${c.desc}</small>
+      </button>`).join('')}
+    </div>
+  </div>`;
+};
+
+const aj = () => {
+  const r = st.r;
+  return `<div class="card">
+    <h2>Entrada líquida</h2>
+    <label>Quanto cai na conta por mês${NI(['liq'], st.liq)}</label>
+    <p class="m">É o ponto de partida da cascata.</p>
+  </div>
+  <details class="card" open>
+    <summary><span>Cálculo fácil do salário</span><span class="m">▾</span></summary>
+    <p class="m">Preencha apenas o que você tiver. O restante fica em 0.</p>
+    <div class="g2">
+      <label>Salário bruto${NI(['r', 'bruto'], r.bruto)}</label>
+      <label>Extras (HE / bônus)${NI(['r', 'extra'], r.extra)}</label>
+      <label>Outros descontos${NI(['r', 'outros'], r.outros)}</label>
+      <label>Vale-transporte (6%)<select onchange="S(['r','vt'],this.value)"><option value="1" ${r.vt ? 'selected' : ''}>Desconta 6%</option><option value="0" ${r.vt ? '' : 'selected'}>Não desconta</option></select></label>
+    </div>
+    <p>${C(() => { const h = hol(); return `INSS 2026: <b>${R(h.i)}</b> · IRRF 2026: <b>${R(h.ir)}</b> · VT: <b>${R(h.vt)}</b><br>Líquido estimado: <b class="ok">${R(h.liq)}</b>`; })}</p>
+    <button class="btn pri" onclick="useCalc()">Usar como entrada líquida</button>
+  </details>
+  <div class="card">
+    <h2>Dados &amp; Backup</h2>
+    <div class="row">
+      <button class="btn" onclick="exportJSON()">Exportar JSON</button>
+      <label class="btn" style="cursor:pointer;margin:0;display:inline-flex;align-items:center">Restaurar JSON<input type="file" accept=".json" style="display:none" onchange="importJSON(event)"></label>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" onclick="reset(this,0)">Restaurar exemplo</button>
+      <button class="btn" onclick="reset(this,1)">Começar do zero</button>
+    </div>
+  </div>
+  <div class="card" id="guia-rapido">
+    <h2>Guia rápido de organização mensal</h2>
+    <p class="m">A GR Planilha ajuda você a registrar gastos em segundos, visualizar o fluxo do dinheiro e planejar a rotina do mês.</p>
+    <ul style="margin:6px 0;padding-left:18px;font-size:14px">
+      <li><b>Anotar rápido e orientações (aba Hoje):</b> alterne entre <i>− Gasto</i> e <i>+ Guardar</i>, use o campo inteligente (ex.: <code>45,50 mercado</code> ou <code>15+8,50</code>), confira as dicas de <b>Como gastar melhor o dinheiro</b> e use <b>Repetir</b> quando quiser.</li>
+      <li><b>Data retroativa e Semáforo diário:</b> lance gastos de <i>Hoje</i>, <i>Ontem</i> ou outra data e veja em tempo real o impacto no seu ritmo diário antes de confirmar. Se errar, clique em <b>Desfazer</b> na notificação.</li>
+      <li><b>Dividir conta &amp; Parcelar (seção separada):</b> logo abaixo de <i>Anotar rápido</i>, você encontra a seção dedicada para rachar uma conta (<code>÷2</code>, <code>÷3</code>, <code>÷4</code> ou valor livre) ou agendar parcelas e gastos fixos mensais direto no calendário da aba <b>Rotina</b>.</li>
+      <li><b>Matriz (Níveis 1 a 4):</b> organize primeiro os essenciais (Nível 1), depois reserva e metas (Nível 2), flexíveis (Nível 3) e supérfluos (Nível 4).</li>
+      <li><b>Caixinhas &amp; Objetivos:</b> crie caixinhas por meta, veja o percentual concluído e guarde ou retire valores com um clique.</li>
+    </ul>
+  </div>
+  <div class="card" id="politica-privacidade">
+    <h2>Termos de Uso, Privacidade &amp; Cookies</h2>
+    <p class="m"><b>Última atualização:</b> dezembro de 2026.</p>
+    <p class="m"><b>1. Sobre a ferramenta:</b> a GR Planilha é um aplicativo web de organização financeira pessoal e produtividade, oferecido no estado em que se encontra para apoio informativo e de planejamento. Os cálculos (incluindo estimativas de INSS/IRRF 2026 e projeções de metas) têm caráter referencial e não substituem aconselhamento contábil, fiscal ou financeiro profissional.</p>
+    <p class="m"><b>2. Armazenamento local e privacidade:</b> todos os dados financeiros, categorias, tarefas e histórico inseridos por você ficam salvos exclusivamente no armazenamento local do seu navegador (<code>localStorage</code>). Não coletamos, vendemos nem enviamos esses dados pessoais para servidores próprios. Você pode exportar ou apagar tudo a qualquer momento na seção <i>Dados &amp; Backup</i>.</p>
+    <p class="m"><b>3. Cookies e publicidade (Google AdSense):</b> caso anúncios sejam exibidos no site, o Google e parceiros de publicidade terceirizados podem utilizar cookies, identificadores de dispositivo ou web beacons para veicular anúncios com base em visitas anteriores a este ou outros sites e medir o desempenho das campanhas. Você pode gerenciar ou desativar anúncios personalizados diretamente nas <i>Configurações de Anúncios do Google</i> ou bloquear cookies nas configurações do seu navegador.</p>
+    <p class="m"><b>4. Responsabilidade do usuário:</b> como os dados ficam no seu próprio dispositivo, limpar o cache/dados do navegador pode remover seus lançamentos caso não haja backup em JSON exportado. Recomenda-se manter uma cópia periódica.</p>
+    <p class="m"><b>5. Alterações e contato:</b> estes termos e a política de privacidade podem ser atualizados periodicamente para refletir novos recursos do aplicativo ou exigências legais. Dúvidas podem ser encaminhadas pelo canal de contato indicado na página ou repositório público do projeto.</p>
+  </div>`;
+};
+
+const exportJSON = () => {
+  const blob = new Blob([JSON.stringify(st, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'gr_planilha_backup.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  flash('Backup exportado');
+};
+
+const importJSON = e => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = event => {
+    try {
+      const parsed = JSON.parse(event.target.result);
+      st = Object.assign(DEF(), parsed);
+      addHistory('Sistema', 'Backup JSON restaurado');
+      upd();
+      flash('Backup restaurado');
+    } catch (err) {
+      flash('Erro ao ler arquivo JSON');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+};
+
+/* ========================================================
+   HOJE — ANOTAR RÁPIDO (LIMPO) + SEÇÃO DIVIDIR & PARCELAR
+   ======================================================== */
+const WD = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+
+let noteMode = 'gasto'; // 'gasto' | 'guarda'
+let noteDate = ymd(new Date());
+let noteSplit = 1;
+let noteInstallments = 1;
+let noteRecurring = false;
+let splitBaseVal = 0;
+let instBaseVal = 0;
+
+function setNoteMode(m) {
+  noteMode = m;
+  const list = st.it.filter(x => m === 'guarda' ? sav(x.k) : !sav(x.k));
+  if (list.length && !list.some(x => x.id === st.sel)) {
+    st.sel = list[0].id;
+  }
+  render();
+}
+
+function setNoteDateOffset(days) {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  noteDate = ymd(d);
+  const el = $('#qd');
+  if (el) el.value = noteDate;
+}
+
+function syncCalcFromMainAmount() {
+  const qa = $('#qa');
+  const cur = qa ? evalAmount(qa.value) : 0;
+  if (cur > 0) {
+    splitBaseVal = cur;
+    instBaseVal = cur;
+    const spIn = $('#splitTotalInput');
+    const inIn = $('#instTotalInput');
+    if (spIn && document.activeElement !== spIn) spIn.value = cur;
+    if (inIn && document.activeElement !== inIn) inIn.value = cur;
+  }
+  refreshSplitPreview();
+  refreshInstallmentPreview();
+}
+
+function setNoteSplit(n) {
+  noteSplit = Math.max(1, parseInt(n, 10) || 1);
+  document.querySelectorAll('.split-btn').forEach(b => b.classList.toggle('on', Number(b.dataset.sp) === noteSplit));
+  const inp = $('#splitCustom');
+  if (inp && document.activeElement !== inp) inp.value = noteSplit > 1 ? noteSplit : '';
+  refreshSplitPreview();
+  updateImpactPreview();
+}
+
+function refreshSplitPreview() {
+  const spIn = $('#splitTotalInput');
+  const out = $('#splitResultBox');
+  if (!out) return;
+  const typed = spIn ? evalAmount(spIn.value) : 0;
+  const qa = $('#qa');
+  const mainVal = qa ? evalAmount(qa.value) : 0;
+  const total = typed > 0 ? typed : (splitBaseVal > 0 ? splitBaseVal : mainVal);
+  if (typed > 0) splitBaseVal = typed;
+
+  if (!(total > 0)) {
+    out.innerHTML = 'Digite um <b>valor total</b> para ver quanto fica por pessoa.';
+    return;
+  }
+  const n = Math.max(1, noteSplit);
+  const perPerson = +(total / n).toFixed(2);
+  if (n === 1) {
+    out.innerHTML = `Total: <b>${R(total)}</b> · Escolha <b>÷2</b>, <b>÷3</b>, <b>÷4</b> ou digite o número de pessoas.`;
+  } else {
+    out.innerHTML = `<b>${R(total)}</b> ÷ <b>${n}</b> = <b class="ok">${R(perPerson)}</b> por pessoa`;
+  }
+}
+
+function applySplitToNote() {
+  const spIn = $('#splitTotalInput');
+  const typed = spIn ? evalAmount(spIn.value) : 0;
+  const qa = $('#qa');
+  const mainVal = qa ? evalAmount(qa.value) : 0;
+  const total = typed > 0 ? typed : (splitBaseVal > 0 ? splitBaseVal : mainVal);
+  if (!(total > 0)) return flash('Digite um valor total para dividir');
+  const n = Math.max(1, noteSplit);
+  const perPerson = +(total / n).toFixed(2);
+  if (qa) qa.value = perPerson;
+  updateImpactPreview();
+  flash(`Sua parte (${R(perPerson)}) aplicada no lançamento`);
+}
+
+function refreshInstallmentPreview() {
+  const inIn = $('#instTotalInput');
+  const selEl = $('#instCountSelect');
+  const out = $('#instResultBox');
+  if (!out) return;
+  if (selEl) noteInstallments = parseInt(selEl.value, 10) || 1;
+  const typed = inIn ? evalAmount(inIn.value) : 0;
+  const qa = $('#qa');
+  const mainVal = qa ? evalAmount(qa.value) : 0;
+  const total = typed > 0 ? typed : (instBaseVal > 0 ? instBaseVal : mainVal);
+  if (typed > 0) instBaseVal = typed;
+
+  if (!(total > 0)) {
+    out.innerHTML = 'Digite o <b>valor total</b> e escolha em quantas vezes quer parcelar.';
+    return;
+  }
+  const x = Math.max(1, noteInstallments);
+  const each = +(total / x).toFixed(2);
+  if (x === 1) {
+    out.innerHTML = `À vista: <b>${R(total)}</b> em 1x`;
+  } else {
+    out.innerHTML = `<b>${R(total)}</b> em <b>${x}x</b> = <b class="ok">${R(each)}</b> por parcela`;
+  }
+}
+
+function applyInstallmentToNote() {
+  const inIn = $('#instTotalInput');
+  const selEl = $('#instCountSelect');
+  if (selEl) noteInstallments = parseInt(selEl.value, 10) || 1;
+  const typed = inIn ? evalAmount(inIn.value) : 0;
+  const qa = $('#qa');
+  const mainVal = qa ? evalAmount(qa.value) : 0;
+  const total = typed > 0 ? typed : (instBaseVal > 0 ? instBaseVal : mainVal);
+  if (!(total > 0)) return flash('Digite o valor total para parcelar');
+  const x = Math.max(1, noteInstallments);
+  const each = +(total / x).toFixed(2);
+  if (qa) qa.value = each;
+  updateImpactPreview();
+  flash(x > 1 ? `Parcela de ${R(each)} (${x}x) pronta para confirmar` : `Valor de ${R(each)} pronto para confirmar`);
+}
+
+function evalAmount(str) {
+  const clean = String(str || '').replace(/,/g, '.').replace(/[^0-9+\-*/().]/g, '');
+  if (!clean) return 0;
+  try {
+    const res = Function('"use strict";return (' + clean + ')')();
+    return Number.isFinite(res) && res > 0 ? +res.toFixed(2) : 0;
+  } catch (e) {
+    return N(clean);
+  }
+}
+
+function parseMagicInput(txt) {
+  const t = txt.trim();
+  const prev = $('#magicPrev');
+  if (!t) {
+    if (prev) prev.innerHTML = '';
+    return;
+  }
+  if (/\b(guardei|guardar|poupei|reservei|investi|meta)\b/i.test(t) && noteMode !== 'guarda') {
+    noteMode = 'guarda';
+    const selEl = $('#ql');
+    if (selEl) selEl.innerHTML = optgFiltered();
+    document.querySelectorAll('.mode-btn').forEach((b, i) => {
+      b.classList.toggle('on', i === 1);
+    });
+  }
+
+  const match = t.match(/(\d+(?:[.,]\d+)?(?:\s*[+\-*/]\s*\d+(?:[.,]\d+)?)*)/);
+  if (match) {
+    const val = evalAmount(match[1]);
+    const rest = t.replace(match[0], '')
+      .replace(/\b(r\$|reais|real|no|na|em|de|com|guardei|gastei|paguei)\b/gi, '')
+      .replace(/\s+/g, ' ').trim();
+    const qa = $('#qa'), qn = $('#qn');
+    if (qa && val > 0) qa.value = val;
+    if (qn && rest) qn.value = rest.slice(0, 40);
+    if (rest) autoDetectCat(rest);
+    if (prev) {
+      const cat = st.it.find(x => x.id === st.sel);
+      prev.innerHTML = val > 0
+        ? `Detectado: <b>${R(val)}</b>${rest ? ' · "' + esc(rest) + '"' : ''}${cat ? ' → <b>' + esc(cat.n) + '</b>' : ''}`
+        : '';
+    }
+    updateImpactPreview();
+  }
+}
+
+function autoDetectCat(txt) {
+  const t = txt.toLowerCase().trim();
+  if (!t) return;
+  const words = t.split(/\s+/).filter(w => w.length > 2);
+  const found = st.it.find(x => {
+    const nm = x.n.toLowerCase();
+    return nm.includes(t) || words.some(w => nm.includes(w));
+  });
+  if (found) {
+    noteMode = sav(found.k) ? 'guarda' : 'gasto';
+    st.sel = found.id;
+    const selEl = $('#ql');
+    if (selEl) selEl.value = found.id;
+    document.querySelectorAll('.cat-chip').forEach(b => b.classList.toggle('on', b.dataset.id === found.id));
+  }
+}
+
+function selectCatChip(id) {
+  st.sel = id;
+  save();
+  const selEl = $('#ql');
+  if (selEl) selEl.value = id;
+  document.querySelectorAll('.cat-chip').forEach(b => b.classList.toggle('on', b.dataset.id === id));
+  updateImpactPreview();
+}
+
+function updateImpactPreview() {
+  const box = $('#impactBox');
+  const qa = $('#qa');
+  if (!box || !qa) return;
+  const rawV = evalAmount(qa.value);
+  const v = rawV;
+  const item = st.it.find(x => x.id === st.sel);
+  if (!item || !(v > 0)) {
+    box.style.display = 'none';
+    box.className = 'impact-line';
+    return;
+  }
+  const spent = (M.sp[item.id] || 0) + v;
+  const isSave = sav(item.k);
+  box.style.display = 'block';
+  const splitNote = noteSplit > 1 ? ` (sua parte de ${R(rawV)} ÷ ${noteSplit})` : '';
+
+  if (isSave) {
+    box.className = 'impact-line sem-ok';
+    box.innerHTML = `Após guardar <b>${R(v)}</b>${splitNote}: <b class="ok">${R(spent)}</b> de ${R(item.v)} em <b>${esc(item.n)}</b>.`;
+  } else {
+    const over = item.v > 0 && spent > item.v;
+    const newPd = Math.max(0, (M.pool - (item.dd ? v : 0)) / Math.max(1, M.dias));
+    let semClass = 'sem-ok';
+    let semMsg = 'Dentro do ritmo diário';
+    if (M.pd > 0 && item.dd) {
+      const ratio = v / M.pd;
+      if (ratio > 1) {
+        semClass = 'sem-bad';
+        semMsg = `Vermelho: equivale a ${ratio.toFixed(1).replace('.', ',')} dias do seu ritmo`;
+      } else if (ratio > 0.65) {
+        semClass = 'sem-warn';
+        semMsg = `Amarelo: usa ${Math.round(ratio * 100)}% do ritmo de hoje`;
+      } else {
+        semClass = 'sem-ok';
+        semMsg = `Verde: usa ${Math.round(ratio * 100)}% do ritmo de hoje`;
+      }
+    } else if (over) {
+      semClass = 'sem-bad';
+      semMsg = `Estoura a meta de ${esc(item.n)}`;
+    }
+    box.className = `impact-line ${semClass}`;
+    box.innerHTML = `<b>${semMsg}</b><br>Valor: <b>${R(v)}</b>${splitNote} · Total na linha: <b class="${over ? 'bad' : ''}">${R(spent)}</b>/${R(item.v)}`
+      + (item.dd ? ` · Novo saldo/dia: <b>${R(newPd)}</b>` : '');
+  }
+}
+
+const optgFiltered = () => {
+  const list = st.it.filter(x => noteMode === 'guarda' ? sav(x.k) : !sav(x.k));
+  return list.map(x => `<option value="${x.id}" ${st.sel === x.id ? 'selected' : ''}>${esc(x.n)} (${R(Math.max(0, x.v - (M.sp[x.id] || 0)))} disp.)</option>`).join('');
+};
+
+const renderCatChips = () => {
+  const list = st.it.filter(x => noteMode === 'guarda' ? sav(x.k) : !sav(x.k)).slice(0, 6);
+  if (!list.length) return '';
+  return `<div class="cat-chips">${list.map(x =>
+    `<button type="button" class="cat-chip ${st.sel === x.id ? 'on' : ''}" data-id="${x.id}" onclick="selectCatChip('${x.id}')">${esc(x.n)}</button>`
+  ).join('')}</div>`;
+};
+
+function flashUndo(msg, logId) {
+  const t = $('#toast');
+  t.innerHTML = `<span>${esc(msg)}</span><button type="button" onclick="undoLast('${logId}')">Desfazer</button>`;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 4500);
+}
+
+function undoLast(id) {
+  st.log = st.log.filter(l => l.id !== id);
+  const t = $('#toast');
+  if (t) t.classList.remove('show');
+  upd();
+  flash('Lançamento desfeito');
+}
+
+function repeatLastLog() {
+  const last = st.log[0];
+  if (!last) return;
+  const newId = uid();
+  const todayStr = ymd(new Date());
+  const item = st.it.find(x => x.id === last.it);
+  st.log.unshift({ id: newId, d: todayStr, it: last.it, v: last.v, n: last.n || '' });
+  addHistory('Finanças', `Repetiu ${R(last.v)} em ${item ? item.n : 'item'}`);
+  calc(); save(); render();
+  flashUndo(`Repetido ${R(last.v)}`, newId);
+}
+
+function scheduleInstallments(baseDateStr, desc, val, totalInst, isRec) {
+  if (totalInst <= 1 && !isRec) return;
+  const [y, m, d] = baseDateStr.split('-').map(Number);
+  const count = totalInst > 1 ? totalInst - 1 : 1;
+  for (let i = 1; i <= count; i++) {
+    const dt = new Date(y, m - 1 + i, d);
+    const ds = ymd(dt);
+    if (!st.calTasks[ds]) st.calTasks[ds] = [];
+    const label = totalInst > 1
+      ? `Parcela ${i + 1}/${totalInst}: ${desc} (${R(val)})`
+      : `Recorrente: ${desc} (${R(val)})`;
+    st.calTasks[ds].push({ id: uid(), text: label, done: false });
+  }
+}
+
+function note() {
+  const qa = $('#qa'), qn = $('#qn'), ql = $('#ql'), qd = $('#qd');
+  if (!qa || !ql) return;
+  const rawV = evalAmount(qa.value), id = ql.value;
+  if (!(rawV > 0) || !id) return flash('Informe um valor válido');
+  const v = rawV;
+  const item = st.it.find(x => x.id === id);
+  let obs = qn ? qn.value.trim().slice(0, 40) : '';
+  if (noteInstallments > 1) obs = (obs ? obs + ' ' : '') + `(1/${noteInstallments})`;
+  const dt = qd && qd.value ? qd.value : ymd(new Date());
+  const newId = uid();
+
+  st.log.unshift({ id: newId, d: dt, it: id, v, n: obs });
+  st.sel = id;
+
+  if (noteInstallments > 1 || noteRecurring) {
+    scheduleInstallments(dt, qn && qn.value.trim() ? qn.value.trim() : (item ? item.n : 'Gasto'), v, noteInstallments, noteRecurring);
+  }
+
+  addHistory('Finanças', `${item && sav(item.k) ? 'Guardou' : 'Gastou'} ${R(v)} em ${item ? item.n : 'item'}`);
+  noteSplit = 1;
+  noteInstallments = 1;
+  noteRecurring = false;
+  calc(); save(); render();
+  flashUndo(`${noteMode === 'guarda' ? 'Guardado' : 'Anotado'} ${R(v)}`, newId);
+}
+
+function addQuick(val) {
+  const input = $('#qa');
+  if (input) {
+    input.value = +(evalAmount(input.value) + val).toFixed(2);
+    updateImpactPreview();
+    input.focus();
+  }
+}
+
+const unlog = id => {
+  st.log = st.log.filter(l => l.id !== id);
+  upd();
+};
+
+const despesasGuardadosCard = () => {
+  const totalDespesasPlanejadas = M.N1 + M.N3 + M.N4;
+  const totalGastoMes = M.a1 + M.a4;
+  const pctGastos = totalDespesasPlanejadas > 0 ? (totalGastoMes / totalDespesasPlanejadas) * 100 : 0;
+
+  const totalGuardadoAlvo = M.R3 + M.R4;
+  const totalGuardadoReal = M.a2 + M.a3;
+  const pctGuardado = totalGuardadoAlvo > 0 ? (totalGuardadoReal / totalGuardadoAlvo) * 100 : 100;
+
+  return `<div class="card">
+    <h2>${svgIcon('chart')} Acompanhamento do Mês</h2>
+    <div style="margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px">
+        <span><b>Despesas:</b> ${R(totalGastoMes)} de ${R(totalDespesasPlanejadas)}</span>
+        <span class="${pctGastos > 100 ? 'bad' : 'ok'}">${Math.round(pctGastos)}%</span>
+      </div>
+      <div class="bar sm"><i style="width:${Math.min(100, pctGastos)}%;background:${pctGastos > 100 ? 'var(--bad)' : 'var(--acc)'}"></i></div>
+    </div>
+    <div>
+      <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px">
+        <span><b>Guardado &amp; Metas:</b> ${R(totalGuardadoReal)} de ${R(totalGuardadoAlvo)}</span>
+        <span class="ok">${Math.round(pctGuardado)}%</span>
+      </div>
+      <div class="bar sm"><i style="width:${Math.min(100, pctGuardado)}%;background:var(--ok)"></i></div>
+    </div>
+  </div>`;
+};
+
+const otimizacaoConservadora = () => {
+  if (M.N4 > 0 && M.a4 > M.N4 * 0.7) {
+    return `<div class="al warn"><b>${svgIcon('alert')} Atenção nos supérfluos:</b> gastos em ${R(M.a4)} de ${R(M.N4)} planejados.</div>`;
+  }
+  return `<div class="al ok"><b>${svgIcon('check')} Tudo em ordem!</b> Gastos dentro do planejado.</div>`;
+};
+
+const logs = () => {
+  const ym = ymd(new Date()).slice(0, 7);
+  const a = st.log.filter(l => l.d.startsWith(ym)).slice(0, 8);
+  return a.length
+    ? a.map(l => {
+        const x = st.it.find(y => y.id === l.it);
+        const g = x && sav(x.k);
+        return `<div class="lg2">
+          <small>${l.d.slice(8, 10)}/${l.d.slice(5, 7)}</small>
+          <span>${x ? esc(x.n) : 'Linha removida'} <small>${esc(l.n || '')}</small></span>
+          <b class="${g ? 'ok' : ''}">${g ? '+' : '−'}${R(l.v)}</b>
+          <button class="x" onclick="unlog('${l.id}')" aria-label="Apagar">×</button>
+        </div>`;
+      }).join('')
+    : '<div class="empty-state">Nenhum lançamento neste mês.</div>';
+};
+
+const renderRepeatBar = () => {
+  const last = st.log[0];
+  if (!last) return '';
+  const item = st.it.find(x => x.id === last.it);
+  if (!item) return '';
+  return `<div class="repeat-bar">
+    <span>Último: <b>${R(last.v)}</b> · ${esc(last.n || item.n)}</span>
+    <button type="button" class="quick-btn" onclick="repeatLastLog()">Repetir</button>
+  </div>`;
+};
+
+const spendingAdviceCard = () => {
+  const recItems = [
+    {
+      title: 'Regra dos 10 minutos antes de gastar fora do plano',
+      desc: 'Em compras por impulso ou delivery, espere 10 minutos e veja se o gasto cabe no ritmo diário (' + R(M.pd) + '/dia) sem apertar os próximos dias.'
+    },
+    {
+      title: 'Proteja primeiro o essencial e o que você quer guardar',
+      desc: 'Garanta os itens críticos e suas metas antes de esticar gastos flexíveis ou supérfluos — assim o dinheiro que sobra é realmente livre.'
+    },
+    {
+      title: 'Revise gastos que se repetem todo mês',
+      desc: 'Pequenos valores recorrentes ou compras repetidas pesam mais no mês inteiro do que parecem na hora.'
+    },
+    {
+      title: 'Use a divisão e o parcelamento com critério',
+      desc: 'Quando rachar uma conta ou parcelar algo, olhe apenas para a sua parte ou parcela mensal no orçamento — não só para o valor cheio na hora.'
+    }
+  ];
+
+  return `<div class="card">
+    <h2>${svgIcon('shield')} Como gastar melhor o dinheiro</h2>
+    <p class="m">Recomendações práticas para o dia a dia com base no seu ritmo atual:</p>
+    <div style="margin-top:6px">
+      ${recItems.map(item => `<div class="cp">
+        <span><b>${item.title}</b></span>
+        <span class="ok"><b>Dica</b></span>
+        <small>${item.desc}</small>
+      </div>`).join('')}
+    </div>
+  </div>`;
+};
+
+const subscriptionsCard = () => {
+  const activeSubs = st.subs.filter(s => s.active);
+  const monthlyTotal = sum(activeSubs.map(s => s.price));
+  const yearlyTotal = monthlyTotal * 12;
+
+  return `<div class="card" style="border-top:3px solid var(--vivid-pink)">
+    <h2>${svgIcon('chart')} Assinaturas &amp; Recorrências</h2>
+    <p class="m">Ativas por mês: <b style="color:var(--vivid-pink)">${R(monthlyTotal)}</b> · Estimativa anual: <b>${R(yearlyTotal)}</b>.</p>
+
+    <div class="r2" style="margin-top:8px">
+      <input id="subNameInput" class="t" placeholder="Ex.: Netflix, Spotify, Academia" maxlength="38" onkeydown="if(event.key==='Enter')addSub()">
+      <div class="u">R$ <input id="subPriceInput" type="text" inputmode="decimal" placeholder="0" onkeydown="if(event.key==='Enter')addSub()"></div>
+      <button type="button" class="btn pri" onclick="addSub()">Adicionar</button>
+    </div>
+
+    <div style="margin-top:10px">
+      ${st.subs.length ? st.subs.map(s => `<div class="task-row" style="gap:10px">
+        <input type="checkbox" ${s.active ? 'checked' : ''} onchange="toggleSub('${s.id}')" aria-label="Ativar ou pausar assinatura">
+        <span class="task-txt ${s.active ? '' : 'done'}"><b>${esc(s.name)}</b> <small>${s.active ? '· ativa' : '· pausada'}</small></span>
+        <b class="${s.active ? '' : 'm'}">${R(s.price)}/mês</b>
+        <button type="button" class="x" onclick="delSub('${s.id}')" aria-label="Remover assinatura">×</button>
+      </div>`).join('') : `<div class="empty-state">Nenhuma assinatura cadastrada. Adicione serviços mensais acima.</div>`}
+    </div>
+  </div>`;
+};
+
+function addSub() {
+  const nEl = $('#subNameInput');
+  const pEl = $('#subPriceInput');
+  const name = nEl ? nEl.value.trim() : '';
+  const price = pEl ? evalAmount(pEl.value) : 0;
+  if (!name) return flash('Digite o nome da assinatura');
+  st.subs.push({ id: uid(), name, price, active: true });
+  addHistory('Assinaturas', `Adicionou "${name}" (${R(price)}/mês)`);
+  save();
+  render();
+  flash('Assinatura adicionada');
+}
+
+function toggleSub(id) {
+  const s = st.subs.find(x => x.id === id);
+  if (!s) return;
+  s.active = !s.active;
+  addHistory('Assinaturas', `${s.active ? 'Ativou' : 'Pausou'} "${s.name}"`);
+  save();
+  render();
+}
+
+function delSub(id) {
+  st.subs = st.subs.filter(x => x.id !== id);
+  save();
+  render();
+}
+
+const hoje = () => `<div class="card hero">
+  <small>${C(() => { const d = new Date(); return WD[d.getDay()] + ', ' + d.getDate() + '/' + (d.getMonth() + 1) + '. Faltam ' + M.dias + (M.dias === 1 ? ' dia' : ' dias') + ' no mês'; })}</small>
+  <div class="v2">${C(() => R(M.pd))}<small> por dia</small></div>
+  <small>${C(() => `Ainda sobra ${R(M.pool)} do dinheiro do dia a dia. Gastou ${R(M.a1 + M.a4)} e guardou ${R(M.a2 + M.a3)}.`)}</small>
+</div>
+
+<div class="card">
+  <h2>Anotar rápido</h2>
+  <div class="mode-switch" role="tablist">
+    <button type="button" class="mode-btn gasto ${noteMode === 'gasto' ? 'on' : ''}" onclick="setNoteMode('gasto')">− Gasto</button>
+    <button type="button" class="mode-btn guarda ${noteMode === 'guarda' ? 'on' : ''}" onclick="setNoteMode('guarda')">+ Guardar</button>
+  </div>
+  ${renderRepeatBar()}
+
+  <div class="step-block">
+    <div class="step-label">1. Valor e detalhe</div>
+    <div class="r2">
+      <div class="u">R$ <input id="qa" type="text" inputmode="decimal" placeholder="0 ou 10+5" oninput="updateImpactPreview()" onkeydown="if(event.key==='Enter')note()"></div>
+      <input id="qn" class="t" placeholder="O que foi? (opcional)" maxlength="40" oninput="autoDetectCat(this.value)">
+    </div>
+    <div class="quick-btns" style="margin-top:2px">
+      <button type="button" class="quick-btn" onclick="addQuick(5)">+R$ 5</button>
+      <button type="button" class="quick-btn" onclick="addQuick(10)">+R$ 10</button>
+      <button type="button" class="quick-btn" onclick="addQuick(20)">+R$ 20</button>
+      <button type="button" class="quick-btn" onclick="addQuick(30)">+R$ 30</button>
+      <button type="button" class="quick-btn" onclick="addQuick(50)">+R$ 50</button>
+    </div>
+    <div class="magic-box">
+      <span aria-hidden="true" style="display:inline-flex;align-items:center;color:var(--acc)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2zm6.5 14.5l1.1 3.4 3.4 1.1-3.4 1.1-1.1 3.4-1.1-3.4-3.4-1.1 3.4-1.1 1.1-3.4z"/></svg></span>
+      <input id="qm" placeholder='Atalho: "45,50 mercado" ou "uber 18+5"' oninput="parseMagicInput(this.value)" onkeydown="if(event.key==='Enter')note()">
+    </div>
+    <div id="magicPrev" class="magic-preview"></div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-label">2. Categoria e data</div>
+    ${renderCatChips()}
+    <select id="ql" class="sel" onchange="selectCatChip(this.value)" aria-label="Linha">${optgFiltered()}</select>
+    <div class="date-row">
+      <input id="qd" type="date" class="sel" value="${noteDate}" onchange="noteDate=this.value">
+      <div class="date-quick-pair">
+        <button type="button" class="quick-btn" onclick="setNoteDateOffset(0)">Hoje</button>
+        <button type="button" class="quick-btn" onclick="setNoteDateOffset(-1)">Ontem</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="impactBox" class="impact-line" style="display:none"></div>
+
+  <button type="button" class="btn pri" style="width:100%;padding:12px;background:${noteMode === 'guarda' ? 'var(--ok)' : 'var(--acc)'};border-color:${noteMode === 'guarda' ? 'var(--ok)' : 'var(--acc)'};color:var(--card)" onclick="note()">
+    ${noteMode === 'guarda' ? 'Confirmar valor guardado' : 'Confirmar gasto'}
+  </button>
+</div>
+
+<details class="card" ontoggle="if(this.open)syncCalcFromMainAmount()">
+  <summary><span>Rachar &amp; Parcelar</span><span class="m">▾</span></summary>
+  <p class="m">Digite o valor total, escolha em quantas partes ou vezes dividir e veja o resultado na hora.</p>
+
+  <div class="calc-box">
+    <div class="calc-box-head">
+      <b>Rachar (dividir conta)</b>
+      <small>Valor total ÷ pessoas</small>
+    </div>
+    <div class="r2">
+      <div class="u">R$ <input id="splitTotalInput" type="text" inputmode="decimal" placeholder="Valor total" value="${splitBaseVal || ''}" oninput="refreshSplitPreview()"></div>
+      <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+        <button type="button" class="quick-btn split-btn ${noteSplit === 1 ? 'on' : ''}" data-sp="1" onclick="setNoteSplit(1)">1x</button>
+        <button type="button" class="quick-btn split-btn ${noteSplit === 2 ? 'on' : ''}" data-sp="2" onclick="setNoteSplit(2)">÷2</button>
+        <button type="button" class="quick-btn split-btn ${noteSplit === 3 ? 'on' : ''}" data-sp="3" onclick="setNoteSplit(3)">÷3</button>
+        <button type="button" class="quick-btn split-btn ${noteSplit === 4 ? 'on' : ''}" data-sp="4" onclick="setNoteSplit(4)">÷4</button>
+        <input id="splitCustom" type="number" min="1" max="50" placeholder="Qtd" aria-label="Quantidade de pessoas" class="sel" style="width:62px;padding:6px 8px;font-size:12px" value="${noteSplit > 1 ? noteSplit : ''}" oninput="setNoteSplit(this.value)">
+      </div>
+    </div>
+    <div id="splitResultBox" class="calc-result">Digite um <b>valor total</b> para ver quanto fica por pessoa.</div>
+    <div><button type="button" class="btn" onclick="applySplitToNote()">Jogar minha parte no lançar</button></div>
+  </div>
+
+  <div class="calc-box">
+    <div class="calc-box-head">
+      <b>Parcelar</b>
+      <small>Valor total ÷ vezes</small>
+    </div>
+    <div class="r2">
+      <div class="u">R$ <input id="instTotalInput" type="text" inputmode="decimal" placeholder="Valor total" value="${instBaseVal || ''}" oninput="refreshInstallmentPreview()"></div>
+      <select id="instCountSelect" class="sel" style="padding:8px 10px;font-size:13px" onchange="refreshInstallmentPreview()">
+        ${[1,2,3,4,5,6,8,10,12,18,24].map(n => `<option value="${n}" ${noteInstallments === n ? 'selected' : ''}>${n === 1 ? 'À vista (1x)' : n + 'x'}</option>`).join('')}
+      </select>
+      <label class="dd"><input type="checkbox" ${noteRecurring ? 'checked' : ''} onchange="noteRecurring=this.checked"> Fixo mensal</label>
+    </div>
+    <div id="instResultBox" class="calc-result">Digite o <b>valor total</b> e escolha em quantas vezes quer parcelar.</div>
+    <div><button type="button" class="btn" onclick="applyInstallmentToNote()">Jogar valor da parcela no lançar</button></div>
+  </div>
+</details>
+
+${C(subscriptionsCard)}
+${C(despesasGuardadosCard)}
+${C(otimizacaoConservadora)}
+${C(spendingAdviceCard)}
+<div class="card"><h2>Últimos lançamentos</h2>${C(logs)}</div>`;
+
+const VIEWS = { hoje, flx, mtx, map: mapView, prd, aj };
+
+function render() {
+  cells = [];
+  const fn = VIEWS[tab] || hoje;
+  const vEl = $('#v');
+  vEl.classList.remove('view-anim');
+  void vEl.offsetWidth;
+  vEl.innerHTML = fn();
+  vEl.classList.add('view-anim');
+  document.querySelectorAll('nav.bottom-nav button, .side-btn').forEach(b => {
+    b.classList.toggle('on', b.dataset.t === tab);
+  });
+  paint();
+}
+
+applyTheme();
+calc();
+render();
+</script>
+</body>
+</html>
